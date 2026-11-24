@@ -1,0 +1,21 @@
+digraph G {
+      graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Arquitectura de alto nivel", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      actors [label="Actores
+Administrador · Analista", shape="rect", fillcolor="#FBE9D0"];
+      web [label="Aplicación web
+Presentación + API", shape="rect"];
+      domain [label="Núcleo de dominio
+Usuarios · alertas · reportes", shape="hexagon", fillcolor="#DDEEDF"];
+      ids [label="Adaptador IDS
+Normalización + inferencia", shape="component"];
+      data [label="Adaptadores de datos
+PostgreSQL + Elasticsearch", shape="component"];
+      suricata [label="Suricata", shape="component"];
+      actors -> web -> domain; suricata -> ids -> domain; domain -> data;
+    
+    }

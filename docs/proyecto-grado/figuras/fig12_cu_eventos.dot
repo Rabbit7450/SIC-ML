@@ -1,0 +1,9 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      label="CU-05 · Gestión de eventos y alertas"; rankdir=LR; a [shape=box, fillcolor="#FFF3D6", label="Servicio de análisis"]; cu0 [shape=ellipse, fillcolor="white", label="Normalizar sicml.event.v1"]; cu1 [shape=ellipse, fillcolor="white", label="Publicar en Elasticsearch"]; cu2 [shape=ellipse, fillcolor="white", label="Registrar alerta PostgreSQL"]; cu3 [shape=ellipse, fillcolor="white", label="Aplicar severidad por score"]; cu4 [shape=ellipse, fillcolor="white", label="Conservar trazabilidad"]; a -> cu0 [arrowhead=none]; a -> cu1 [arrowhead=none]; a -> cu2 [arrowhead=none]; a -> cu3 [arrowhead=none]; a -> cu4 [arrowhead=none];
+    }

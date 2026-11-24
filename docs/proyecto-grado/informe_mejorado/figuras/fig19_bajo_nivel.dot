@@ -1,0 +1,22 @@
+digraph G {
+      graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Componentes de bajo nivel", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      routes [label="Rutas API
+/auth /users /alerts /reports", shape="rect"];
+      controllers [label="Controladores
+Validación de entrada", shape="rect"];
+      services [label="Servicios de aplicación
+Casos de uso y transacciones", shape="rect"];
+      ports [label="Puertos
+Repositorios e inferencia", shape="rect"];
+      adapters [label="Adaptadores
+SQL · ML · EVE JSON", shape="rect"];
+      models [label="Entidades y reglas
+RBAC · estados · auditoría", shape="rect", fillcolor="#DDEEDF"];
+      routes -> controllers -> services -> ports -> adapters; services -> models;
+    
+    }

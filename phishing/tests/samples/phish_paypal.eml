@@ -1,0 +1,33 @@
+Return-Path: <bounce@mailer-x.top>
+Received: from mailer-x.top (unknown [185.234.10.10])
+Authentication-Results: mx.example.org;
+ dkim=none;
+ spf=softfail (example.org: domain of transitioning bounce@mailer-x.top does not designate 185.234.10.10 as permitted sender) smtp.mailfrom=bounce@mailer-x.top;
+ dmarc=fail (p=REJECT) header.from=paypal.com
+From: "PayPal Service" <service@paypal.com>
+Reply-To: soporte@secure-login.net
+To: victima@example.org
+Subject: =?utf-8?q?Su_cuenta_ha_sido_limitada?=
+Date: Wed, 18 Nov 2026 03:12:44 +0000
+Message-ID: <abc-999@mailer-x.top>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="zz"
+
+--zz
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Estimado cliente, verifique su cuenta en hxxps://paypal[.]com[.]secure-update[.]net/login?id=3D77 =
+antes de 24 horas.
+
+--zz
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PHA+RXN0aW1hZG8gY2xpZW50ZSw8L3A+PHA+PGEgaHJlZj0iaHR0cDovL3Bh
+eXBhbC5jb20uc2VjdXJlLXVwZGF0ZS5uZXQvbG9naW4/aWQ9NzcmYW1wO3JlZj1tYWlsIj5odHRw
+czovL3d3dy5wYXlwYWwuY29tL2xvZ2luPC9hPjwvcD48cD48YSBocmVmPSJodHRwOi8vMTg1LjIz
+NC4xMC4xMDo4MDgwL3ZlcmlmeS5waHAiPlZlcmlmaWNhciBhaG9yYTwvYT48L3A+PGltZyBzcmM9
+Imh0dHBzOi8vd3d3LnBheXBhbG9iamVjdHMuY29tL2xvZ28ucG5nIj48L2JvZHk+PC9odG1sPg==
+
+--zz--

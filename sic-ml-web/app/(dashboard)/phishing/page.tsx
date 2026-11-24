@@ -1,11 +1,13 @@
 import { and, desc, inArray, isNull } from "drizzle-orm";
 import { Topbar } from "@/components/layout/topbar";
 import { PhishingPanel } from "@/components/phishing/phishing-panel";
+import { EmailAnalysisPanel } from "@/components/phishing/email-analysis-panel";
 import { getAppRole } from "@/lib/current-role";
 import { canWrite } from "@/lib/roles";
 import { getDb, scans } from "@/lib/db";
 import { DataState } from "@/components/layout/data-state";
 import type { PhishingHistoryItem, PhishingVerdict } from "@/lib/phishing";
+import type { EmailAnalysisRecord } from "@/lib/phishing/email";
 
 type Finding = {
   method?: string;
@@ -20,6 +22,7 @@ type Finding = {
 export default async function PhishingPage() {
   const { role } = await getAppRole();
   let history: PhishingHistoryItem[] = [];
+  let emailHistory: EmailAnalysisRecord[] = [];
   let state: "demo" | "connected" | "error" = "connected";
   try {
     const records = await getDb()
@@ -55,6 +58,17 @@ export default async function PhishingPage() {
         notes: [`Método histórico: ${f?.method ?? "heuristic_v2"} (heurística local)`],
       } satisfies PhishingHistoryItem;
     });
+    const emailScans = await getDb()
+      .select()
+      .from(scans)
+      .where(and(isNull(scans.deleted_at), inArray(scans.scan_type, ["phishing-email"])))
+      .orderBy(desc(scans.created_at))
+      .limit(20);
+    emailHistory = emailScans.flatMap((scan) => {
+      const a = (Array.isArray(scan.findings) ? scan.findings[0] : undefined) as EmailAnalysisRecord | undefined;
+      if (!a?.authentication || !Array.isArray(a.urls)) return [];
+      return [{ ...a, id: scan.id, created_at: scan.created_at.toISOString() }];
+    });
   } catch {
     state = "error";
   }
@@ -72,6 +86,7 @@ export default async function PhishingPage() {
       <div className="space-y-6 p-6">
         <DataState state={state} />
         <PhishingPanel initialHistory={history} canWrite={writable && state !== "error"} />
+        <EmailAnalysisPanel initialHistory={emailHistory} canWrite={writable && state !== "error"} />
       </div>
     </>
   );

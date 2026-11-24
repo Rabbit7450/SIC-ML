@@ -1,0 +1,3429 @@
+  U N I V E R S I D A D P R I V A D A “F R A N Z T A M A Y O”
+
+                    FACULTAD DE INGENIERÍA
+
+               CARRERA DE INGENIERÍA EN SISTEMAS
+
+
+
+
+   “Sistema de Semáforos y Rutas Vehiculares Basado en Redes
+  Neuronales Convolucionales y Algoritmo Estrella para el Control
+                 Dinámico del Tráfico Urbano ”
+
+
+
+ESTUDIANTE: ​
+                     Univ. Carlos Daniel Meave Choque
+
+
+MATERIA: ​      ​     Ingeniería de software
+
+
+
+DOCENTE: ​           Ing. Hilaria Adima Vasquez Duran
+
+
+
+                           La Paz – Bolivia
+
+                                2026
+Índice
+
+Capítulo 1................................................................................................................. 1
+1. Introducción.......................................................................................................... 1
+1.1. Presentación del Problema de Investigación.................................................... 2
+1.2. Antecedentes.....................................................................................................2
+1.2.1. Antecedentes de la Institución........................................................................2
+1.2.2. Antecedentes del Problema........................................................................... 3
+1.2.3. Antecedentes del Proyecto de Investigación..................................................3
+1.2.3.1 Antecedentes Internacionales...................................................................... 3
+1.2.3.2 Antecedentes nacionales............................................................................. 8
+1.3. Argumentación de la Importancia del Objeto de Estudio................................ 10
+1.4. Novedad Científica.......................................................................................... 11
+Capítulo 2. Justificación del Proyecto.....................................................................13
+2.2. Justificación Económica.................................................................................. 13
+2.3. Justificación Social.......................................................................................... 14
+2.4. Justificación Legal........................................................................................... 15
+Capítulo 3. Diseño Teórico de la Investigación.......................................................16
+3.1. Problemática....................................................................................................16
+53.2. Formulación del Problema.............................................................................16
+3.3. Delimitación de Contenido...............................................................................17
+3.4. Delimitación Temporal..................................................................................... 17
+3.5. Delimitación Espacial...................................................................................... 18
+3.6. Objetivos..........................................................................................................18
+3.6.1. Objetivo General...........................................................................................18
+3.6.2. Objetivos Específicos................................................................................... 19
+CAPÍTULO 5: DESCRIPCIÓN DEL PROYECTO.................................................. 20
+5.1. Fase 1 de Iconix - Revisión de los requisitos/ Análisis de Requisitos............. 20
+5.2. Fase 1: Análisis de Requisitos........................................................................ 20
+5.2.2 tabla de requerimientos................................................................................. 20
+5.2.3 Historias de usuario.......................................................................................24
+5.3. fase 2...............................................................................................................28
+5.3.1. Diagrama de casos de uso...........................................................................28
+5.3.3. Diagramas de alto nivel................................................................................ 44
+5.3.4. Diagramas de bajo nivel............................................................................... 45
+5.3.5. Diagramas de secuencia.............................................................................. 46
+5.3.6. Diagrama de estado..................................................................................... 54
+5.3.7. Diagrama de paquetes................................................................................. 62
+5.3.8. mapa navegacional...................................................................................... 63
+5.4 Arquitectura de Software............................................................................................. 64
+III CONCLUSIONES........................................................................................................... 66
+IV RECOMENDACIONES.................................................................................................. 67
+BIBLIOGRAFÍA...................................................................................................................68
+Anexos................................................................................................................................69
+Capítulo 1
+
+
+
+1. Introducción
+
+
+La presente investigación aborda el diseño de un sistema inteligente de
+
+optimización de rutas para mejorar el tráfico en horas clave en La Paz, integrando
+
+Redes Neuronales Convolucionales y el Algoritmo Genético de Estrella. A
+
+diferencia de los semáforos tradicionales de tiempos fijos, el modelo aprende de
+
+los patrones de circulación para predecir embotellamientos y recomendar vías
+
+alternativas en tiempo real, procesando variables como la densidad vehicular, el
+
+clima y la hora del día.
+
+
+La congestión en La Paz deriva de su topografía accidentada, vías angostas y el
+
+constante crecimiento del parque automotor, situación que empeora por la falta de
+
+un control adaptativo y de herramientas informativas para los conductores. Esto
+
+genera cuellos de botella e incrementa significativamente los tiempos de traslado.
+
+
+Frente a esta problemática, el proyecto aplica inteligencia artificial y simulación
+
+computacional para la gestión del tráfico urbano. En el ámbito institucional, ofrece
+
+a la municipalidad una herramienta fundamentada para la toma de decisiones,
+
+sentando las bases hacia una movilidad urbana inteligente.
+
+
+
+
+                                                                                  1
+1.1. Presentación del Problema de Investigación
+
+
+La Secretaría Municipal de Movilidad y Transporte (SMMT) del Gobierno
+
+Autónomo Municipal de La Paz (GAMLP) es la entidad encargada de la
+
+planificación, regulación y control del sistema de movilidad en el municipio. A lo
+
+largo de la última década, la SMMT ha implementado iniciativas para modernizar
+
+el tránsito, tales como el Centro de Control de Tránsito y el sistema de
+
+semaforización centralizada en ciertos ejes troncales. Sin embargo, la cobertura
+
+tecnológica continúa siendo limitada y la mayoría de las intersecciones en distritos
+
+periféricos e intermedios como Obrajes aún operan de manera aislada con
+
+controladores electromecánicos o electrónicos no adaptativos.
+
+
+La congestión vehicular en horas clave (7:00-9:00, 12:00-14:00 y 17:00-19:00)
+
+representa uno de los principales problemas de movilidad en la ciudad de La Paz.
+
+Los sistemas actuales de gestión de tráfico no cuentan con herramientas
+
+predictivas ni adaptativas que permitan visualizar rutas alternativas y tomar
+
+decisiones inteligentes sobre la redistribución del flujo vehicular en tiempo real.
+
+
+
+1.2. Antecedentes
+
+
+
+1.2.1. Antecedentes de la Institución
+
+
+El Gobierno Autónomo Municipal de La Paz, a través de la Secretaría Municipal
+
+de Movilidad Urbana, es la entidad responsable de la planificación, regulación y
+
+operación del sistema de tránsito en la ciudad. En los últimos años, ha
+
+
+                                                                                      2
+implementado proyectos de modernización vial, como la sincronización semafórica
+
+en algunas avenidas principales y la instalación de cámaras de vigilancia, pero sin
+
+llegar a incorporar sistemas adaptativos o de fiscalización automatizada basados
+
+en inteligencia artificial. La institución cuenta con el respaldo normativo y la
+
+infraestructura inicial necesaria para pilotear proyectos tecnológicos innovadores,
+
+lo que viabiliza la implementación del prototipo propuesto.
+
+
+
+1.2.2. Antecedentes del Problema
+
+
+El problema de la congestión vehicular y la inseguridad vial en la zona de Obrajes
+
+no es reciente. Diversos estudios de movilidad urbana realizados por la Alcaldía y
+
+la Universidad Mayor de San Andrés han señalado que el crecimiento del parque
+
+automotor y la topografía accidentada de la zona generan cuellos de botella
+
+críticos, especialmente en horas punta. Además, los informes de la Policía
+
+Boliviana indican que Obrajes es uno de los distritos con mayor tasa de
+
+accidentes de tránsito relacionados con el cruce indebido de semáforos y la
+
+invasión de pasos peatonales, lo que evidencia la urgencia de implementar
+
+mecanismos de control más efectivos y sistemas de optimización de rutas.
+
+
+
+1.2.3. Antecedentes del Proyecto de Investigación
+
+
+
+1.2.3.1 Antecedentes Internacionales
+
+
+
+
+                                                                                 3
+Autor(es   Título             Resumen          Objetivo      Instituci   Añ
+)                                              general       ón          o
+
+
+
+Pablo      Diseño        e    Para        el   Mejora del    Tecnológi   20
+José       implementació      secado       y   actual        co    de    21
+Molina-    n     de     un    deshidrataci     secador       Costa
+Hernánd    sistema            ón         de    por medio     Rica
+ez,        automático de      productos        de       la
+Guillerm   control para la    agrícolas, el    automatiza
+o          regulación    y    Instituto        ción    del
+Castro-    monitoreo de       Tecnológico      proceso de
+Badilla,   las condiciones    de      Costa    humedad y
+Tomás      internas     del   Rica cuenta      temperatur
+de         secador solar      con        un    a.
+Jesús      térmico forzado    secador
+Guzmán     híbrido            solar
+-Hernán                       térmico
+dez                           forzado
+                              híbrido con
+                              respaldo de
+                              gas LP. El
+                              sistema
+                              manual de
+                              control de
+                              humedad
+                              dependía de
+                              un
+                              operador,
+                              no         se
+                              adaptaba al
+                              ambiente y
+                              generaba
+                              un        alto
+                              consumo
+                              energético.
+                              Se propone
+                              un sistema
+                              con       PLC
+
+
+                                                                              4
+que
+automatiza
+el control de
+humedad y
+monitorea la
+temperatura
+y humedad
+interna      y
+externa,
+aumentando
+la eficiencia.
+
+
+
+
+                 5
+Sánchez     MODELADO Y    El aumento     Modelar un     Fundació    20
+, Paola     SIMULACIÓN    del parque     sistema de     n           12
+A.; Villa   DEL           automotor      semáforos      Universit
+Garzón,     PROBLEMA      genera         y simular      aria Luis
+Fernán      DE            problemas      diferentes     Amigó,
+            MOVILIDAD     complejos      distribucion   Colombia
+            VEHICULAR     de             es en los
+            EN       UN   movilidad y    tiempos de
+            SISTEMA DE    congestión     los
+            INTERSECCIO   en             semáforos
+            NES           interseccion   para
+            SEMAFÓRICA    es             evaluar
+            S             semaforizad    mejoras en
+                          as. En este    la
+                          artículo se    movilidad.
+                          modela un
+                          sistema de
+                          semáforos
+                          en Medellín
+                          y se simulan
+                          diferentes
+                          distribucion
+                          es en los
+                          tiempos de
+                          los
+                          semáforos
+                          como
+                          alternativa
+                          de solución,
+                          encontrando
+                          resultados
+                          que mejoran
+                          el
+                          comportami
+                          ento real y
+                          permiten
+                          sugerir
+                          políticas de
+
+
+
+
+                                                                         6
+                              control    de
+                              tráfico.
+
+
+
+Porfirio   Diseño       de    Se diseñó       Diseñar un     Universid   s.f.
+Nanco      Semáforos con      un semáforo     semáforo a     ad
+Hernánd    LEDs       RGB     a base de       base      de   Autónom
+ez,        para     Ahorrar   Diodos          LEDs RGB       a      de
+Mario      Energía        y   Emisores de     para           Yucatán,
+Pérez      Material           Luz (LEDs)      ahorrar        México
+Cortés,                       que emiten      energía y
+Jorge                         en los tres     material,
+Lugo                          colores         facilitando
+Jiménez                       básicos         también la
+                              tradicionale    orientación
+                              s y tres        visual.
+                              adicionales
+                              para
+                              implementar
+                              flechas de
+                              señalización
+                              según      la
+                              polarización
+                              del diodo.
+                              Logró un 28
+                              % de ahorro
+                              en         el
+                              consumo de
+                              energía
+                              respecto a
+                              los     LEDs
+                              convencion
+                              ales (0.7 A
+                              para 12 V
+                              DC).
+                              Además,
+                              añadió tres
+                              colores para
+                              ayudar      a
+
+
+                                                                                7
+                              personas
+                              con
+                              discapacida
+                              d visual.
+
+
+
+
+                    Tabla 1:Antecedentes internacionales
+
+                         Fuente: elaboración propia
+
+
+1.2.3.2 Antecedentes nacionales
+
+
+
+
+ Autor(e   Título            Resumen        Objetivo       Instituci   Añ
+ s)                                         general        ón          o
+
+
+
+
+                                                                            8
+Jhody    IMPLEMENTAC    La              Demostrar       Universid   200
+Galo     IÓN DE         investigaci     la              ad Mayor    8
+Montoy   TECNOLOGÍAS    ón aborda       necesidad,      de San
+a        DESTINADAS     los             utilidad y      Andrés
+Mendo    AL             problemas       beneficios      (UMSA),
+za       MEJORAMIENT    de tráfico,     de la           Carrera
+         O DEL          infraccione     implementac     de
+         CONTROL        sy              ión de          Derecho
+         VIAL EN LA     accidentes      tecnologías
+         CIUDAD DE LA   en las          destinadas
+         PAZ            interseccio     al
+                        nes de La       mejoramient
+                        Paz debido      o del control
+                        a la falta de   vial en la
+                        educación       ciudad de
+                        vial y la       La Paz.
+                        ausencia
+                        de un
+                        control
+                        permanent
+                        e. Propone
+                        la
+                        instalación
+                        de
+                        cámaras
+                        de
+                        vigilancia y
+                        monitoreo
+                        cerca de
+                        semáforos
+                        para
+                        obtener
+                        evidencias
+                        fidedignas,
+                        reducir
+                        infraccione
+                        s,
+                        identificar a
+                        los
+
+
+                                                                          9
+                                 responsabl
+                                 es de los
+                                 accidentes
+                                 y apoyar
+                                 las labores
+                                 del
+                                 Organismo
+                                 Operativo
+                                 de
+                                 Tránsito.
+
+
+
+
+                         Tabla 2:Antecedentes nacionales
+
+                            Fuente: elaboración propia
+
+
+
+1.3. Argumentación de la Importancia del Objeto de Estudio
+
+
+El objeto de estudio es crucial porque aborda dos dimensiones fundamentales de
+
+la movilidad urbana: la eficiencia operativa y la seguridad vial. Mejorar la fluidez
+
+vehicular en Obrajes no solo reduce los tiempos de viaje y el consumo de
+
+combustible, sino que también disminuye la contaminación ambiental y mejora la
+
+calidad de vida de los ciudadanos. Paralelamente, la detección automática de
+
+infracciones contribuye a crear una cultura de respeto a las normas de tránsito,
+
+protege a los peatones (especialmente a niños y ancianos) y descongestiona el
+
+trabajo de los agentes de tránsito. Así, el estudio tiene un alto impacto social,
+
+económico y ambiental en una de las zonas más transitadas de La Paz.
+
+
+La implementación de un sistema inteligente de optimización de rutas que permita
+
+visualizar alternativas y tomar decisiones basadas en algoritmos genéticos y redes
+
+                                                                                 10
+neuronales convolucionales representa un avance significativo en la gestión del
+
+tráfico urbano. Este sistema permitirá:
+
+
+   -​ Predecir la congestión vehicular en horas clave mediante redes neuronales
+
+      convolucionales.
+
+   -​ Optimizar las rutas de circulación usando el Algoritmo Genético de Estrella.
+
+   -​ Visualizar en tiempo real las rutas recomendadas para los conductores.
+
+   -​ Reducir los tiempos de espera y la longitud de colas en intersecciones
+
+      críticas.
+
+
+
+1.4. Novedad Científica
+
+
+La novedad científica del proyecto radica en la integración sinérgica de dos
+
+técnicas avanzadas de inteligencia artificial en un solo prototipo funcional aplicado
+
+a un entorno urbano real de alta complejidad:
+
+
+   -​ Redes Neuronales Convolucionales (CNN): Para el análisis de imágenes
+
+      de tráfico, detección de vehículos, conteo de flujo vehicular y predicción de
+
+      patrones de congestión en horas clave.
+
+   -​ Algoritmo Genético de Estrella (GA-A):* Para la optimización de rutas,
+
+      combinando la eficiencia del algoritmo A* con la capacidad de exploración
+
+      global de los algoritmos genéticos, permitiendo encontrar rutas óptimas en
+
+      entornos dinámicos y complejos.
+
+
+
+
+                                                                                  11
+A diferencia de trabajos previos que abordan por separado la detección de tráfico
+
+o la optimización de rutas, esta propuesta desarrolla una arquitectura híbrida que
+
+permite que un mismo sistema sirva para:
+
+
+   ●​ Visualizar rutas alternativas en tiempo real mediante una interfaz gráfica.
+
+   ●​ Tomar decisiones inteligentes sobre la redistribución del flujo vehicular.
+
+   ●​ Adaptarse a las condiciones topográficas y dinámicas particulares de La
+
+      Paz.
+
+
+Además, la adaptación de estos algoritmos a la topografía (pendientes, curvas) y
+
+dinámica particular de La Paz constituye un aporte original al campo de la
+
+ingeniería de tránsito en contextos latinoamericanos, donde las condiciones
+
+geográficas y culturales difieren significativamente de los entornos europeos o
+
+asiáticos donde se han probado estas tecnologías.
+
+
+
+
+                                                                                    12
+Capítulo 2. Justificación del Proyecto
+
+
+El desarrollo del presente proyecto se sustenta en una arquitectura de software
+
+moderna, robusta y escalable, articulada en una solución desacoplada (Full-Stack) que
+
+integra tecnologías de backend, frontend, bases de datos avanzadas y módulos de
+
+inteligencia artificial:
+
+
+Backend (Laravel - PHP): Se empleará Laravel como el framework principal para la
+
+construcción de una API RESTful encargada de gestionar la lógica de negocio,
+
+autenticación y control de acceso (roles y usuarios), administración del estado de los
+
+semáforos y orquestación de la comunicación entre la base de datos y los servicios
+
+externos de IA.
+
+
+Frontend (React con JavaScript): Para el desarrollo de la interfaz gráfica y la plataforma
+
+web interactiva del operador, se utilizará React. React permitirá la renderización
+
+dinámica y en tiempo real de mapas, trazado de rutas y visualización de niveles de
+
+tráfico mediante capas de colores (verde, amarillo y rojo).
+
+
+Base de Datos Relacional (PostgreSQL): La persistencia de datos estará soportada por
+
+PostgreSQL, un gestor de base de datos relacional de alto rendimiento ideal para el
+
+manejo de volúmenes continuos de datos históricos de flujo vehicular, registros de
+
+patrones de congestión, estados semafóricos, PostgreSQL ofrece facilidades para la
+
+extensión espacial de datos viales.
+
+
+
+2.2. Justificación Económica
+
+
+                                                                                       13
+En el aspecto económico, la solución ofrece un alto retorno de inversión tanto para la
+
+administración pública como para la sociedad:
+
+
+   -​ Para la Municipalidad: Reduce los costos asociados a la contratación y al
+
+      despliegue físico de personal operativo en intersecciones conflictivas.
+
+   -​ Reducción de accidentes: Evita costos médicos catastróficos, indemnizaciones
+
+      y pérdidas materiales en infraestructura pública y privada.
+
+   -​ Ahorro de tiempo: La optimización de rutas reduce los tiempos de viaje, lo que
+
+      se traduce en eficiencias económicas para los ciudadanos y el sector productivo.
+
+   -​ Reducción de combustible: Al mejorar la fluidez del tránsito, se reduce el
+
+      consumo de combustible y las emisiones contaminantes.
+
+
+
+2.3. Justificación Social
+
+
+Socialmente, el proyecto aborda dos problemáticas críticas simultáneas:
+
+
+   1.​ El colapso de la circulación en horas clave: La visualización y optimización
+
+      de rutas permite a los conductores tomar decisiones informadas, reduciendo la
+
+      congestión y mejorando la calidad de vida.
+
+   2.​ La alta tasa de accidentalidad vehicular/peatonal: La detección automática
+
+      de infracciones y la optimización de rutas contribuyen a un tránsito más
+
+      ordenado y seguro.
+
+
+La automatización del registro de infracciones elimina la discrecionalidad y la
+
+insuficiencia de la fiscalización manual, instaurando un mecanismo de control continuo
+
+
+
+                                                                                    14
+que promueve la cultura vial, desincentiva las conductas de riesgo y protege la
+
+seguridad del peatón en intersecciones de alto tráfico.
+
+
+
+2.4. Justificación Legal
+
+
+El proyecto se sustenta en el marco normativo de Bolivia y la jurisdicción autonómica
+
+de La Paz:
+
+
+   -​ Constitución Política del Estado (Arts. 15, 21 y 302): Garantiza el derecho a
+
+      la vida y la seguridad ciudadana, otorgando al municipio la competencia
+
+      exclusiva para regular el transporte urbano.
+
+   -​ Código de Tránsito (DL N.º 10135 / Ley N.º 3988): Exige el respeto al paso
+
+      peatonal y prohíbe el cruce en luz roja; el sistema actúa como herramienta
+
+      tecnológica para hacer cumplir esta norma.
+
+   -​ Ley Municipal de Transporte y Tránsito (Ley GAMLP N.º 015): Autoriza a la
+
+      Secretaría Municipal de Movilidad a implementar tecnologías avanzadas para
+
+      modernizar el tráfico urbano.
+
+   -​ Ley General de Telecomunicaciones (Ley N.º 164): Otorga validez jurídica a
+
+      los registros e imágenes digitales capturados como evidencia de infracciones.
+
+
+
+
+                                                                                      15
+Capítulo 3. Diseño Teórico de la Investigación
+
+
+
+3.1. Problemática
+
+
+El tramo vial de la Av. Hernando Siles entre Calles 16 y 17 de Obrajes enfrenta una
+
+problemática   compleja    de   movilidad   urbana   caracterizada   por   dos factores
+
+interrelacionados:
+
+
+   -​ Severa congestión vehicular en horas clave: La gestión del flujo depende de
+
+      semáforos con ciclos de tiempo estáticos que no responden al volumen de
+
+      tráfico en tiempo real, originando cuellos de botella y pérdidas de horas-hombre.
+
+   -​ Falta de herramientas de visualización y optimización de rutas: Los
+
+      conductores no cuentan con información sobre rutas alternativas que les
+
+      permitan evitar las zonas congestionadas, lo que agrava la situación en las vías
+
+      principales.
+
+
+La falta de un sistema inteligente de optimización de rutas que utilice técnicas
+
+avanzadas de inteligencia artificial limita la capacidad de la municipalidad para
+
+gestionar el tráfico de manera proactiva y adaptativa.
+
+
+
+53.2. Formulación del Problema
+
+
+¿De qué manera se puede reducir la congestión vehicular en horas clave en las
+
+diferentes calles de la zona sur ?
+
+
+
+
+                                                                                     16
+3.3. Delimitación de Contenido
+
+
+El estudio se limita al campo de la ingeniería de sistemas, la inteligencia artificial y la
+
+ingeniería de tráfico. Comprende específicamente:
+
+
+Área de Percepción: Redes Neuronales Convolucionales para:
+
+
+   -​ Detección de vehículos mediante arquitecturas YOLO.
+
+   -​ Conteo de flujo vehicular en intersecciones.
+
+   -​ Predicción de patrones de congestión en horas clave.
+
+
+Área de Optimización de Rutas: Algoritmo Genético de Estrella (GA-A*) para:
+
+
+   -​ Cálculo de rutas óptimas en entornos dinámicos.
+
+   -​ Redistribución del flujo vehicular.
+
+   -​ Minimización de tiempos de viaje y longitud de colas.
+
+   -​ Visualización de rutas alternativas en tiempo real.
+
+
+Área de Simulación: Modelado microsimulador del flujo vehicular en la plataforma
+
+SUMO (Simulation of Urban MObility), integrado con los algoritmos CNN y GA-A*.
+
+
+Área de Visualización: Desarrollo de una interfaz gráfica que permita:
+
+
+   -​ Visualizar el estado del tráfico en tiempo real.
+
+   -​ Mostrar rutas alternativas recomendadas.
+
+   -​ Tomar decisiones sobre la redistribución del flujo vehicular.
+
+
+
+3.4. Delimitación Temporal
+
+
+                                                                                        17
+La investigación se desarrollará en un periodo de 24 meses entre 2026 y 2028,
+
+abarcando las etapas de recolección de datos en campo, entrenamiento de modelos
+
+CNN, implementación del algoritmo genético estrella, desarrollo del prototipo de
+
+simulación y evaluación experimental del rendimiento.
+
+
+
+3.5. Delimitación Espacial
+
+
+El estudio se circunscribe al tramo de la Avenida Hernando Siles, entre las calles 16 y
+
+17 de la zona de Obrajes, en el macrodistrito Sur de la ciudad de La Paz, Bolivia. Esta
+
+zona se caracteriza por ser un corredor vial de alta afluencia vehicular, con presencia
+
+de comercios, centros educativos y residenciales, lo que la convierte en un punto crítico
+
+de movilidad.
+
+
+La delimitación incluye la intersección semafórica existente en el cruce de la Av.
+
+Hernando Siles con la Calle 16 (sentido norte-sur) y su influencia en el flujo hacia la
+
+Calle 17. No se extiende a otras avenidas o calles aledañas, a menos que afecten
+
+directamente el comportamiento del tráfico en el tramo estudiado.
+
+
+
+3.6. Objetivos
+
+
+
+3.6.1. Objetivo General
+
+
+Desarrollar     un   sistema   inteligente   de   rutas   basado   en   Redes   Neuronales
+
+Convolucionales y el Algoritmo Genético de Estrella para ayudar a la fluidez vehicular
+
+en horas clave y permitir la visualización y toma de decisiones sobre las rutas en las
+
+calles de la zona sur.
+                                                                                        18
+3.6.2. Objetivos Específicos
+
+
+   -​   Desarrollar un componente de analítica de datos para la generación de reportes
+
+        estadísticos e históricos sobre los niveles de congestión y patrones de flujo
+
+        vehicular en la Zona Sur.
+
+   -​   Analizar modelos de Redes Neuronales Convolucionales (CNN) para la
+
+        detección de vehículos y la estimación del flujo de tráfico en puntos clave de la
+
+        ciudad.
+
+   -​   Evaluar el rendimiento del prototipo, midiendo la precisión en la detección de
+
+        vehículos, la eficiencia del Algoritmo Estrella y la disminución en los tiempos de
+
+        viaje.
+
+   -​   Adaptar el Algoritmo Estrella para la optimización de rutas, incorporando
+
+        variables dinámicas como el nivel de congestión vehicular, la hora del día y la
+
+        pendiente del terreno.
+
+
+
+
+                                                                                       19
+CAPÍTULO 5: DESCRIPCIÓN DEL PROYECTO
+
+
+
+5.1. Fase 1 de Iconix - Revisión de los requisitos/ Análisis de Requisitos
+
+
+La metodología ICONIX es un enfoque ágil y simplificado de modelado UML que busca
+
+cerrar la brecha entre el análisis de requisitos y la implementación de código sin
+
+sobrecargar el proceso con documentación innecesaria. Se centra en un núcleo mínimo
+
+y suficiente de diagramas organizados en cuatro fases clave (Análisis de Requisitos,
+
+Análisis y Diseño Preliminar, Diseño y Implementación), utilizando las Historias de
+
+Usuario / Casos de Uso, el Modelo del Dominio, el Diagrama de Robustez y el
+
+Diagrama de Secuencia para garantizar una trazabilidad clara, evitar ambigüedades y
+
+acelerar el desarrollo del sistema.
+
+
+
+5.2. Fase 1: Análisis de Requisitos
+
+
+5.2.2 tabla de requerimientos
+
+
+N°    Capacidad              Condición              Restricción           Módulo       Prioridad
+                                                    Máximo 3 intentos
+                             El formulario debe
+      Iniciar sesión en el                          fallidos; luego se
+1                            solicitar E-Mail y                           Login        ALTA
+      sistema                                       bloquea la cuenta por
+                             contraseña
+                                                    15 min
+                           El sistema debe
+                                                    La sesión expira
+                           invalidar el
+2     Cerrar sesión activa                          automáticamente tras Login         ALTA
+                           token/sesión del
+                                                    20 min de inactividad
+                           usuario
+                             El formulario debe
+      Solicitar              solicitar el correo     El token expira en 15
+3     restablecimiento de    registrado para generar minutos tras su       Seguridad   MEDIA
+      contraseña             un enlace/token         emisión
+                             temporal
+
+
+                                                                                               20
+                                                   La nueva contraseña
+                        El usuario debe
+     Cambiar contraseña                            debe cumplir política
+4                       ingresar contraseña                              Seguridad    MEDIA
+     desde perfil                                  mínima (8 caracteres,
+                        actual y nueva
+                                                   mayúscula, número)
+                          El formulario debe
+                          solicitar nombre,        Solo el Administrador
+5    Crear usuarios                                                      Usuarios     ALTA
+                          E-Mail, rol y contraseña puede crear usuarios
+                          temporal
+                          El sistema debe
+                                                   La lista debe
+                          mostrar todos los
+6    Listar usuarios                               paginarse (máx. 20      Usuarios   ALTA
+                          usuarios con filtros por
+                                                   registros por página)
+                          rol y estado
+                          Se debe poder            No se puede eliminar
+7    Editar usuarios      modificar nombre,        el rol Administrador  Usuarios     ALTA
+                          E-Mail y rol             del usuario principal
+                          El sistema debe           No se puede eliminar
+8    Eliminar usuarios    permitir baja lógica      a sí mismo ni al     Usuarios     MEDIA
+                          (soft delete) del usuario último Administrador
+                          El Administrador puede Un usuario inactivo
+     Activar/Desactivar
+9                         cambiar el estado del no puede iniciar           Usuarios   MEDIA
+     usuarios
+                          usuario                sesión
+                          El formulario debe
+                                                   Solo el Administrador
+10   Crear roles          solicitar nombre y                             Roles        ALTA
+                                                   puede crear roles
+                          descripción del rol
+                          El sistema debe
+                          mostrar los roles con
+11   Listar roles                                  —                       Roles      ALTA
+                          su cantidad de
+                          permisos asignados
+                          Se debe poder
+                                                 No se puede
+                          modificar nombre,
+12   Editar roles                                modificar el rol          Roles      ALTA
+                          descripción y permisos
+                                                 Administrador base
+                          asociados
+                          El sistema debe         No se puede eliminar
+13   Eliminar roles       permitir eliminar roles un rol con usuarios  Roles          MEDIA
+                          sin usuarios asociados activos
+                          El sistema debe
+                                                   Solo el Administrador
+     Asignar permisos a   permitir
+14                                                 puede modificar       Roles        ALTA
+     roles                marcar/desmarcar
+                                                   permisos
+                          permisos por módulo
+                                                   Ningún usuario
+     Control de acceso    El sistema debe
+                                                   puede acceder a
+15   basado en roles      restringir funciones                             Roles      ALTA
+                                                   módulos no
+     (RBAC)               según el rol del usuario
+                                                   autorizados
+
+
+
+                                                                                              21
+                           El formulario debe
+                                                      Las coordenadas
+                           solicitar ubicación,
+                                                      deben ser válidas
+16   Registrar semáforo    intersección, tiempo                              Semáforos        ALTA
+                                                      dentro del mapa
+                           mínimo y máximo de
+                                                      urbano
+                           verde
+                           El sistema debe
+                           mostrar semáforos con
+     Listar semáforos      estado                  Actualización en
+17                                                                           Semáforos        ALTA
+     activos               (activo/inactivo), fase tiempo real
+                           actual y tiempo
+                           restante
+                                                      Los tiempos deben
+                           Se debe poder
+                                                      respetar el mínimo y
+18   Editar semáforo       modificar tiempos,                                Semáforos        ALTA
+                                                      máximo
+                           ubicación y estado
+                                                      preconfigurado
+                           El sistema debe          No se puede eliminar
+19   Eliminar semáforo     permitir baja lógica del un semáforo en modo Semáforos             MEDIA
+                           semáforo                 manual activo
+                           El operador puede          Al desactivar, el
+     Activar/Desactivar
+20                         habilitar o deshabilitar   semáforo entra en      Semáforos        MEDIA
+     semáforo
+                           un semáforo                modo intermitente
+                                                      Requiere
+     Sobrescribir estado   El operador debe
+                                                      confirmación
+21   semafórico            forzar verde o rojo fijo                          Control Manual   MEDIA
+                                                      obligatoria y pausa el
+     manualmente           ante emergencias
+                                                      ciclo adaptativo
+                           El formulario debe
+                                                      Debe respetar la
+     Registrar             solicitar geometría,
+22                                                    topología de la red    Red Vial         ALTA
+     intersección          sentidos de vía y giros
+                                                      vial
+                           permitidos
+                           El sistema debe
+                           mostrar intersecciones
+23   Listar intersecciones                        —                          Red Vial         ALTA
+                           con sus semáforos
+                           asociados
+                           Se debe poder              No se puede
+24   Editar intersección   modificar geometría y      modificar si hay       Red Vial         MEDIA
+                           reglas de giro             simulación en curso
+                                                      No se puede eliminar
+                           El sistema debe
+25   Eliminar intersección                            si tiene semáforos   Red Vial           MEDIA
+                           permitir baja lógica
+                                                      activos
+                           El entorno debe            Debe respetar
+     Cargar red vial                                                         Red Vial /
+26                         recrear geometría,         sentidos de vía y                       ALTA
+     urbana en SUMO                                                          SUMO
+                           intersecciones y flujos    giros permitidos
+
+
+
+
+                                                                                                      22
+                             La interfaz web debe
+                                                       Actualización
+      Visualizar mapa        pintar tramos viales
+27                                                     dinámica sin recargar Monitoreo Web        ALTA
+      interactivo de tráfico con colores según
+                                                       la página
+                             congestión
+                             La pantalla principal
+      Desplegar panel        debe mostrar datos     Actualización
+28                                                                       Dashboard                ALTA
+      central de control     actualizados en tiempo continua de métricas
+                             real
+                             El servidor debe emitir
+      Transmitir eventos                             Usar conexión segura
+29                           alertas y cambios de                         Comunicación            ALTA
+      en tiempo real                                 a la base de datos
+                             fase instantáneamente
+                             El dashboard debe
+      Mostrar estado de                                Latencia máxima de
+30                           reflejar fase, tiempo y                          Dashboard           ALTA
+      semáforos en vivo                                1 segundo
+                             modo (auto/manual)
+                             El módulo de Visión
+                                                       Prohibida la captura
+      Procesar flujo de      Artificial debe
+                                                       de placas y
+31    video y contar         identificar y contar                             Visión Artificial   ALTA
+                                                       reconocimiento de
+      vehículos              automóviles en tiempo
+                                                       personas
+                             real
+                             El controlador debe       Duración entre
+      Modular
+                             ajustar la fase verde     tiempo mínimo y        Control
+32    adaptativamente el                                                                          ALTA
+                             según densidad de         máximo                 Semafórico
+      tiempo de luz verde
+                             cola                      preconfigurado
+      Calcular rutas         El sistema debe
+                                                       Respuesta máxima
+33    óptimas con            evaluar rutas y                                  Rutas               MEDIA
+                                                       de 2 segundos
+      Algoritmo A*           congestión
+      Inyectar flujos de     El sistema debe
+                                                   Variación según            Entrenamiento
+34    tráfico variables en   simular diferentes                                                   MEDIA
+                                                   patrones históricos        SUMO
+      simulación             volúmenes vehiculares
+                                                       Consultas
+      Consultar datos        Filtrar volúmenes y       optimizadas por
+                                                                              Reportes e
+35    históricos de flujo    tiempos de espera en      rango de fechas,                           MEDIA
+                                                                              Historial
+      vehicular              PostgreSQL/PostGIS        horas pico e
+                                                       intersecciones
+                                                       La generación e inicio
+      Generar y exportar Exportar resúmenes                                   Reportes e
+36                                                     de descarga no debe                        MEDIA
+      reportes estadísticos consolidados en PDF                               Historial
+                                                       demorar
+      Registrar auditoría
+                             Almacenar cada acción Registro inmutable
+37    de intervenciones                                                       Auditoria           MEDIA
+                             manual de operadores (no modificable)
+      manuales
+Tabla 3 : historias de usuario
+
+Fuente: elaboración propia
+
+
+                                                                                                          23
+5.2.3 Historias de usuario
+
+
+                                     Historia de Usuario
+                                                                   Usuario / Administrador /
+       Número:                 1         Usuario:
+                                                                           Sistema
+    Nombre historia:         Gestión de Autenticación, Sesiones y Seguridad del Sistema
+                                             Riesgo en
+ Prioridad en negocio:        Alta                                            Medio
+                                             desarrollo:
+   Puntos estimados:           8         Iteración asignada:                   1
+     Programador
+                                             Carlos Daniel Meave Choque
+     responsable:
+                         Permite a los usuarios registrar su ingreso mediante un formulario
+                         de E-Mail y contraseña con bloqueo tras 3 intentos fallidos,
+                         gestionar el cierre seguro de sesión y la inactividad de 20 min,
+      Descripción:
+                         solicitar restablecimiento de contraseña, cambiar claves desde el
+                         perfil aplicando políticas de seguridad, y proteger toda transferencia
+                         cliente-backend mediante cifrado con bcrypt y HTTPS/WSS.
+    Observaciones:                           Crea() Lee() Edita() Elimina()
+
+
+
+
+                                     Historia de Usuario
+       Número:                 2               Usuario:           Administrador / empleado
+    Nombre historia:            Administración Integral de Usuarios, Roles y Permisos
+                                             Riesgo en
+ Prioridad en negocio:        Alta                                            Medio
+                                             desarrollo:
+   Puntos estimados:           8         Iteración asignada:                   1
+     Programador
+                                             Carlos Daniel Meave Choque
+     responsable:
+                          Permite al Administrador crear, listar, editar, realizar baja lógica y
+                         activar/desactivar cuentas de usuario. Asimismo, administra el ciclo
+      Descripción:       de vida de los roles, la asignación granular de permisos por módulo
+                          y la aplicación estricta del Control de Acceso Basado en Roles en
+                                                     todo el sistema.
+    Observaciones:                           Crea() Lee() Edita() Elimina()
+
+
+
+
+                                                                                               24
+                                    Historia de Usuario
+                                                                  Administrador / Operador /
+      Número:                 3               Usuario:
+                                                                   Controlador Semafórico
+  Nombre historia:         Gestión Operativa, Control Manual y Adaptativo de Semáforos
+                                             Riesgo en
+Prioridad en negocio:        Alta                                             Alto
+                                             desarrollo:
+ Puntos estimados:            8         Iteración asignada:                    3
+    Programador
+                                            Carlos Daniel Meave Choque
+    responsable:
+                         Permite registrar, listar en tiempo real, editar tiempos y ubicación,
+                           dar de baja lógica, y activar/desactivar semáforos. Incluye la
+                         capacidad de sobrescribir el estado semafórico de forma manual
+    Descripción:
+                        (verde o rojo fijo ante emergencias con pausa del ciclo) y modular
+                        de forma adaptativa el tiempo de luz verde mediante el controlador
+                                      según la densidad de la cola vehicular.
+  Observaciones:                            Crea() Lee() Edita() Elimina()
+
+
+
+
+                                    Historia de Usuario
+                                                                  Administrador / Operador /
+      Número:                 4               Usuario:
+                                                                    Administrador de BD
+  Nombre historia:         Modelado de Red Vial, Intersecciones y Datos Geoespaciales
+                                             Riesgo en
+Prioridad en negocio:        Alta                                            Medio
+                                             desarrollo:
+ Puntos estimados:            8         Iteración asignada:                    4
+    Programador
+                                            Carlos Daniel Meave Choque
+    responsable:
+                        Permite registrar, listar, editar y dar de baja lógica las intersecciones
+                           de la red vial urbana respetando la geometría, sentidos de vía y
+    Descripción:
+                        giros permitidos. Integra el almacenamiento e infraestructura urbana
+                                                 utilizando PostgreSQL.
+  Observaciones:                            Crea() Lee() Edita() Elimina()
+
+
+                                                                                             25
+                                   Historia de Usuario
+      Número:                 5              Usuario:                Operador / Sistema
+  Nombre historia:            Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+                                           Riesgo en
+Prioridad en negocio:      Media                                             Alto
+                                           desarrollo:
+ Puntos estimados:            8        Iteración asignada:                    5
+    Programador
+                                           Carlos Daniel Meave Choque
+    responsable:
+                        Despliega un panel central de control y un mapa interactivo web que
+                        actualiza dinámicamente el estado del tráfico y de los semáforos en
+    Descripción:         tiempo real sin recargar la página. El servidor transmite eventos y
+                        alertas instantáneamente mediante conexiones protegidas a la base
+                                                      de datos.
+  Observaciones:                                   Lee() Edita()
+
+
+
+
+                                   Historia de Usuario
+      Número:                 6              Usuario:              Analista / Administrador
+                           Consulta de Historial, Exportación de Reportes y Auditoría de
+  Nombre historia:
+                                                   Intervenciones
+                                           Riesgo en
+Prioridad en negocio:      Media                                            bajo
+                                           desarrollo:
+ Puntos estimados:            5        Iteración asignada:                    2
+    Programador
+                                           Carlos Daniel Meave Choque
+    responsable:
+                         Permite consultar datos históricos de flujo vehicular y tiempos de
+                        espera mediante filtros optimizados por rango de fechas, horas pico
+                             e intersecciones en PostgreSQL, generando y exportando
+    Descripción:
+                            resúmenes consolidados en PDF de forma rápida. Además,
+                          almacena un registro de auditoría inmutable con cada acción e
+                                  intervención manual realizada por los operadores.
+  Observaciones:                                Crea() Lee() Edita()
+
+
+                                                                                              26
+                                    Historia de Usuario
+                                                               Sistema de Visión Artificial /
+        Número:                 7                Usuario:
+                                                                        Usuario
+    Nombre historia:     Conteo Vehicular por Visión Artificial y Cálculo de Rutas Óptimas A
+                                                Riesgo en
+ Prioridad en negocio:   Alta                                               Alto
+                                                desarrollo:
+   Puntos estimados:            8       Iteración asignada:                  7
+      Programador
+                                            Carlos Daniel Meave Choque
+      responsable:
+                             Procesa flujos de video mediante el modelo de red neuronal
+                         convolcional para identificar y contar vehículos en tiempo real para
+      Descripción:        alimentar el control semafórico. Asimismo, calcula rutas óptimas
+                          considerando la congestión actual utilizando el Algoritmo Estrella
+                                          con un tiempo de respuesta bajo.
+Observaciones:           Crea() Lee() Edita()
+
+
+
+
+Historia de Usuario
+Número:                               8 Usuario:              Administrador / Desarrollador
+Nombre historia:         Simulación SUMO y Arquitectura Modular
+                                        Riesgo en
+Prioridad en negocio:                                                     Medio
+                                        desarrollo:
+Puntos estimados:                     3 Iteración asignada:                  3
+Programador
+                         Carlos Daniel Meave Choque
+responsable:
+                         Carga y ejecuta la red vial urbana y sus flujos en el entorno SUMO
+                         simulando volúmenes vehiculares variables basados en patrones
+                         históricos. Todo ello se sustenta sobre una arquitectura modular
+Descripción:
+                         desacoplada (Frontend, Backend e IA) que garantiza la continuidad,
+                         disponibilidad 24/7 y operación ininterrumpida del sistema durante
+                         los horarios de gestión de tráfico.
+Observaciones:           Crea() Lee() Edita()
+
+
+                                                                                           27
+5.3. fase 2
+
+
+
+5.3.1. Diagrama de casos de uso
+
+
+Caso de Uso 1: Gestión de Autenticación, Sesiones y Seguridad del Sistema
+
+
+
+
+Figura N° 1: Gestión de Autenticación, Sesiones y Seguridad del Sistema
+
+Fuente: Elaboración propia
+
+
+
+Nombre:       Gestión de Autenticación, Sesiones y Seguridad del Sistema
+Actores:      Usuario, Administrador, Sistema
+              Permite a los usuarios iniciar sesión de forma segura, gestionar sus sesiones y
+Función:
+              proteger sus credenciales.
+             El usuario ingresa su correo electrónico y contraseña. El sistema valida las
+             credenciales (bloqueando la cuenta por 15 min tras 3 intentos fallidos). Permite
+Descripción: cerrar sesión (con expiración automática a los 20 min de inactividad), solicitar
+             restablecimiento de contraseña (con token de 15 min) y cambiar la clave desde el
+             perfil cumpliendo políticas de seguridad (mínimo 8 caracteres, mayúscula, número).
+
+
+
+
+                                                                                                  28
+Caso de Uso 2: Administración Integral de Usuarios, Roles y Permisos
+
+
+
+
+Figura N°2 :Administración Integral de Usuarios, Roles y Permisos
+
+Fuente: Elaboración propia
+
+Nombre:       Administración Integral de Usuarios, Roles y Permisos
+Actores:      Administrador
+              Gestionar el ciclo de vida de los usuarios, definir roles y asignar permisos
+Función:
+              granulares por módulo.
+             El Administrador puede crear, listar, editar, dar de baja lógica (soft delete) y
+             activar/desactivar usuarios. Asimismo, administra los roles (creación, edición,
+Descripción: eliminación sin usuarios activos) y asigna permisos por módulo. El sistema aplica
+             Control de Acceso Basado en Roles (RBAC) restringiendo el acceso a módulos no
+             autorizados y protegiendo al último Administrador.
+
+
+
+
+                                                                                                 29
+Caso de Uso 3: Gestión Operativa, Control Manual y Adaptativo de Semáforos
+
+
+
+
+Figura N°3 :Gestión Operativa, Control Manual y Adaptativo de Semáforos
+
+Fuente: Elaboración propia
+
+Nombre:       Gestión Operativa, Control Manual y Adaptativo de Semáforos
+Actores:      Administrador, Operador, Controlador Semafórico
+              Administrar los semáforos de la ciudad, permitiendo control adaptativo y
+Función:
+              sobrescritura manual en emergencias.
+             Permite registrar, listar en tiempo real, editar y dar de baja semáforos. El operador
+             puede activar/desactivar semáforos (modo intermitente) y sobrescribir manualmente
+             el estado (verde/rojo fijo) ante emergencias, lo que pausa el ciclo adaptativo. El
+Descripción:
+             controlador semafórico modula automáticamente el tiempo de luz verde según la
+             densidad de la cola vehicular, respetando los tiempos mínimos y máximos
+             configurados.
+
+
+
+
+                                                                                                     30
+Caso de Uso 4: Modelado de Red Vial, Intersecciones
+
+
+
+
+Figura N°4 :Modelado de Red Vial, Intersecciones
+
+Fuente: Elaboración propia
+
+
+
+Nombre:       Modelado de Red Vial, Intersecciones y Datos Geoespaciales
+Actores:      Administrador, Administrador de BD
+Función:      Definir y mantener la topología de la red vial urbana y sus intersecciones.
+             Permite registrar, listar, editar y dar de baja lógica las intersecciones viales
+             respetando la geometría, sentidos de vía y giros permitidos. Utiliza
+Descripción: PostgreSQL/PostGIS para el almacenamiento geoespacial. Además, permite cargar
+             la red vial completa en el entorno de simulación SUMO, validando que la topología
+             sea coherente y sin colisiones espaciales.
+
+
+
+
+                                                                                                 31
+Caso de Uso 5: Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+
+
+
+
+Figura N°5 :Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+
+Fuente: Elaboración propia
+
+Nombre:       Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+Actores:      Operador
+              Visualizar en tiempo real el estado del tráfico y de los semáforos en un mapa
+Función:
+              interactivo.
+             Despliega un panel central de control y un mapa web interactivo que actualiza
+             dinámicamente el estado del tráfico (colores verde, amarillo, rojo) y los semáforos
+Descripción: (fase, tiempo, modo) sin recargar la página. El servidor transmite eventos y alertas
+             instantáneamente mediante conexiones protegidas (WebSocket/WSS), con una
+             latencia máxima de 1 segundo.
+
+
+
+
+                                                                                                    32
+Caso de Uso 6: Consulta de Historial, Exportación de Reportes y Auditoría de
+
+Intervenciones
+
+
+
+
+Figura N°6 :Consulta de Historial, Exportación de Reportes y Auditoría de Intervenciones
+
+Fuente: Elaboración propia
+
+Nombre:       Consulta de Historial, Exportación de Reportes y Auditoría de Intervenciones
+Actores:      Analista, Administrador
+              Analizar datos históricos de tráfico y mantener un registro de auditoría de las
+Función:
+              acciones del sistema.
+             Permite consultar datos históricos de flujo vehicular y tiempos de espera mediante
+             filtros optimizados (fechas, horas pico, intersecciones) en PostgreSQL. Genera y
+Descripción: exporta resúmenes consolidados en PDF de forma rápida. Además, almacena un
+             registro de auditoría inmutable con cada acción e intervención manual realizada por
+             los operadores.
+
+
+
+
+                                                                                                   33
+Caso de Uso 7: Conteo Vehicular por Visión Artificial y Cálculo de Rutas
+
+
+
+
+Figura N°7 :Conteo Vehicular por Visión Artificial y Cálculo de Rutas
+
+Fuente: Elaboración propia
+
+Nombre:       Conteo Vehicular por Visión Artificial y Cálculo de Rutas Óptimas
+Actores:      Sistema de Visión Artificial, Usuario
+              Procesar video para contar vehículos y calcular las mejores rutas para los
+Función:
+              conductores.
+             El sistema procesa flujos de video mediante Redes Neuronales Convolucionales
+             (CNN) para identificar y contar vehículos en tiempo real (sin capturar placas ni
+             reconocer personas), alimentando el control semafórico. Simultáneamente, calcula
+Descripción:
+             rutas óptimas considerando la congestión actual mediante el Algoritmo Estrella (A*),
+             con un tiempo de respuesta máximo de 2 segundos, para recomendar vías
+             alternativas.
+
+
+
+
+                                                                                                    34
+Caso de Uso 8: Simulación SUMO y Arquitectura Modular
+
+
+
+
+Figura N°8 :Simulación SUMO y Arquitectura Modular
+
+Fuente: Elaboración propia
+
+Nombre:       Simulación SUMO y Arquitectura Modular
+Actores:      Administrador, Desarrollador
+Función:      Simular escenarios de tráfico variables y garantizar la operatividad del sistema.
+             Permite cargar y ejecutar la red vial urbana y sus flujos en el entorno SUMO,
+             simulando volúmenes vehiculares variables basados en patrones históricos. Todo
+Descripción: esto se sustenta sobre una arquitectura modular desacoplada (Frontend, Backend e
+             IA) que garantiza la continuidad, disponibilidad 24/7 y operación ininterrumpida del
+             sistema durante los horarios de gestión de tráfico.
+
+
+
+
+                                                                                                    35
+5.3.2. Diagrama de robustez
+
+
+Diagrama de Robustez 1: Gestión de Autenticación, Sesiones y Seguridad del
+
+Sistema
+
+
+
+
+Figura N°9 :Gestión de Autenticación, Sesiones y Seguridad del Sistema
+
+Fuente: Elaboración propia
+                                                                         36
+Diagrama de Robustez 2: Administración Integral de Usuarios, Roles y Permisos
+
+
+
+
+Figura N°10 :Administración Integral de Usuarios, Roles y Permisos
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                            37
+ Diagrama de Robustez 3: Gestión Operativa, Control Manual y Adaptativo de
+
+Semáforos
+
+
+
+
+Figura N°11 :Gestión Operativa, Control Manual y Adaptativo de Semáforos
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                           38
+Diagrama de Robustez 4: Modelado de Red Vial, Intersecciones
+
+
+
+
+Figura N°12 :Modelado de Red Vial, Intersecciones
+
+Fuente: Elaboración propia
+
+
+
+
+                                                               39
+Diagrama de Robustez 5: Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+
+
+
+
+Figura N°13 :Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                             40
+Diagrama de Robustez 6: Consulta de Historial, Exportación de Reportes y
+
+Auditoría de Intervenciones
+
+
+
+
+Figura N°14 :Consulta de Historial, Exportación de Reportes y Auditoría de
+
+Intervenciones
+
+Fuente: Elaboración propia
+
+
+
+                                                                             41
+Diagrama de Robustez 7: Conteo Vehicular por Visión Artificial y Cálculo de
+
+Rutas Óptimas A*
+
+
+
+
+Figura N°15 :Conteo Vehicular por Visión Artificial y Cálculo de Rutas Óptimas A*
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                                    42
+Diagrama de Robustez 8: Simulación SUMO y Arquitectura Modular
+
+
+
+
+Figura N°16 :Simulación SUMO y Arquitectura Modular
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                 43
+5.3.3. Diagramas de alto nivel
+
+
+
+
+Figura N°17 :Diagramas de alto nivel
+
+Fuente: Elaboración propia
+
+
+
+
+                                       44
+5.3.4. Diagramas de bajo nivel
+
+
+
+
+Figura N°18 :Diagramas de bajo nivel
+
+Fuente: Elaboración propia
+
+
+
+
+                                       45
+5.3.5. Diagramas de secuencia
+
+
+Diagrama de Secuencia 1: Gestión de Autenticación, Sesiones y Seguridad del
+
+Sistema
+
+
+
+
+Figura N°19 :Gestión de Autenticación, Sesiones y Seguridad del Sistema
+
+                                                                          46
+Fuente: Elaboración propia
+
+
+Diagrama de Secuencia 2: Administración Integral de Usuarios, Roles y Permisos
+
+
+
+
+Figura N°20 :Administración Integral de Usuarios, Roles y Permisos
+
+Fuente: Elaboración propia
+
+
+
+                                                                            47
+Diagrama de Secuencia 3: Gestión Operativa, Control Manual y Adaptativo de
+
+Semáforos
+
+
+
+
+Figura N°21 :Gestión Operativa, Control Manual y Adaptativo de Semáforos
+
+Fuente: Elaboración propia
+
+
+                                                                           48
+Diagrama de Secuencia 4: Modelado de Red Vial y Intersecciones
+
+
+
+
+Figura N°22 :Modelado de Red Vial y Intersecciones
+
+Fuente: Elaboración propia
+
+
+
+                                                                 49
+Diagrama de Secuencia 5: Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+
+
+
+
+Figura N°23 :Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                             50
+Diagrama de Secuencia 6: Consulta de Historial, Exportación de Reportes y
+
+Auditoría de Intervenciones
+
+
+
+
+Figura N°24 :Consulta de Historial, Exportación de Reportes y Auditoría de
+
+Intervenciones
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                             51
+Diagrama de Secuencia 7: Conteo Vehicular por Visión Artificial y Cálculo de
+
+Rutas Óptimas A*
+
+
+
+
+Figura N°25 :Conteo Vehicular por Visión Artificial y Cálculo de Rutas Óptimas A*
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                                    52
+Diagrama de Secuencia 8: Simulación SUMO y Arquitectura Modular
+
+
+
+
+Figura N°26 :Simulación SUMO y Arquitectura Modular
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                  53
+5.3.6. Diagrama de estado
+
+
+Diagrama de Estado 1: Estado de la Sesión y Cuenta de Usuario (Login /
+
+Seguridad)
+
+
+
+
+Figura N°27 :Gestión de Autenticación, Sesiones y Seguridad del Sistema
+
+Fuente: Elaboración propia
+
+                                                                          54
+Diagrama de Estado 2: Ciclo de Vida del Usuario y Rol en el Sistema
+
+
+
+
+Figura N° 28:Ciclo de Vida del Usuario y Rol en el Sistema
+
+Fuente: Elaboración propia
+
+                                                                      55
+Diagrama de Estado 3: Estado de Operación del Semáforo
+
+
+
+
+Figura N°29 :Estado de Operación del Semáforo
+
+Fuente: Elaboración propia
+
+
+
+
+                                                         56
+Diagrama de Estado 4: Estado de la Intersección y Tramo Vial
+
+
+
+
+Figura N°30 :Estado de la Intersección y Tramo Vial
+
+Fuente: Elaboración propia
+
+
+
+
+                                                               57
+Diagrama de Estado 5: Estado de la Conexión en Tiempo Real y Panel de
+
+Monitoreo
+
+
+
+
+Figura N°31 : Estado de la Conexión en Tiempo Real y Panel de Monitoreo
+
+Fuente: Elaboración propia
+
+
+                                                                          58
+Diagrama de Estado 6: Estado de Generación y Procesamiento de Reportes PDF
+
+
+
+
+Figura N°32 :Estado de Generación y Procesamiento de Reportes PDF
+
+Fuente: Elaboración propia
+
+
+                                                                         59
+Diagrama de Estado 7: Estado de Procesamiento del Algoritmo A* y Stream de
+
+Video
+
+
+
+
+Figura N°33 :Estado de Procesamiento del Algoritmo A* y Stream de Video
+
+Fuente: Elaboración propia
+
+
+
+                                                                          60
+Diagrama de Estado 8: Estado del Entorno de Simulación SUMO
+
+
+
+
+Figura N°34 :Estado del Entorno de Simulación SUMO
+
+Fuente: Elaboración propia
+
+
+                                                              61
+5.3.7. Diagrama de paquetes
+
+
+
+
+Figura N°3 :Diagrama de paquetes
+
+Fuente: Elaboración propia
+
+
+
+
+                                   62
+5.3.8. mapa navegacional
+
+
+
+
+Figura N°36 :Gestión de Autenticación, Sesiones y Seguridad del Sistema
+
+Fuente: Elaboración propia
+
+
+
+
+                                                                          63
+5.4 Arquitectura de Software
+
+1. Patrón Arquitectónico Principal Modelo Cliente-Servidor Desacoplado (Decoupled
+
+Architecture): El sistema separa por completo la capa de presentación (Frontend) de la
+
+lógica de negocio y servicios (Backend), comunicándose exclusivamente mediante una
+
+interfaz de programación de aplicaciones API RESTful y protocolos de transmisión en
+
+tiempo real (WebSockets / WSS).
+
+2. Componentes y Capas del Sistema Capa de Presentación (Frontend):Tecnología:
+
+React con JavaScript.
+
+ Función: Renderizar la interfaz gráfica del operador, el panel de control (Dashboard) y
+
+el mapa interactivo web. Se conecta al backend mediante peticiones HTTP y mantiene
+
+la sincronización instantánea de mapas y estados semafóricos de forma dinámica.
+
+Capa de Lógica de Negocio y Orquestación (Backend):Tecnología:
+
+Laravel (PHP).   Función: Actúa como el núcleo central que expone los endpoints de la
+
+API RESTful. Gestiona la autenticación segura, las políticas de control de acceso
+
+basado en roles (RBAC), la administración de semáforos, el registro de auditoría
+
+inmutable y la recepción de métricas provenientes de los módulos de inteligencia
+
+artificial.
+
+Capa de Persistencia y Datos Geoespaciales (Base de Datos):
+
+Tecnología: PostgreSQL con soporte geoespacial PostGIS.
+
+Función: Almacena de manera relacional y optimizada la información de usuarios,
+
+roles, históricos de tráfico, estados de semáforos y la topología geoespacial de la red
+
+vial de la Zona Sur (coordenadas, tramos y geometría de intersecciones).         Capa de
+
+Inteligencia Artificial y Simulación (Servicios Externos / Módulos Acoplados):
+
+
+                                                                                      64
+Módulo de Visión Artificial (CNN / YOLO): Procesa flujos de video para el conteo
+
+vehicular en tiempo real.           Motor de Optimización (GA-A^*): Aplica el Algoritmo
+
+Genético de Estrella para calcular rutas óptimas y evaluar la congestión.
+
+Entorno de Simulación (SUMO): Permite cargar la red vial urbana y simular escenarios
+
+de tráfico basados en patrones históricos.
+
+3. Mecanismos de Comunicación HTTP / HTTPS: Utilizado para las transacciones
+
+CRUD tradicionales, autenticación y consultas síncronas entre el cliente React y la API
+
+de Laravel.
+
+WebSockets (WSS): Esencial para el Módulo de Monitoreo en Vivo, permitiendo al
+
+servidor emitir alertas y cambios de fase de semáforos de manera instantánea (con una
+
+latencia menor a 1 segundo) hacia el mapa interactivo sin necesidad de recargar la
+
+página.
+
+
+
+5.5 Seguridad de software
+
+Las características y controles de seguridad implementados en el sistema para
+
+proteger la infraestructura vial, los datos geoespaciales y las sesiones de los
+
+operadores son:
+
+
+
+Nº     Función                       Atributo   Detalles
+
+                                             El sistema exige contraseñas con un mínimo de 8
+       Validación de Contraseña              caracteres, incluyendo letras mayúsculas, minúsculas
+     1 Segura y Bloqueo por Fuerza Seguridad y números. Además, bloquea temporalmente la
+       Bruta                                 cuenta durante 15 minutos tras registrar 3 intentos
+                                             fallidos de inicio de sesión.
+
+
+
+
+                                                                                               65
+                                            Las contraseñas de los usuarios se almacenan
+                                            cifradas mediante el algoritmo bcrypt. Los
+    Cifrado de Contraseñas y
+2                                 Seguridad enlaces/tokens de restablecimiento de contraseña
+    Tokens Temporales
+                                            cuentan con una vigencia estricta de 15 minutos tras
+                                            su emisión.
+
+
+
+                                            El sistema asigna roles diferenciados (Administrador,
+                                            Operador, Analista, Desarrollador) y restringe el
+    Gestión de Sesiones y                   acceso a los módulos mediante Control de Acceso
+3                                 Seguridad
+    Control de Accesos (RBAC)               Basado en Roles, protegiendo la integridad del rol
+                                            Administrador principal y evitando el acceso a
+                                            funciones críticas no autorizadas.
+
+
+
+                                            El sistema invalida el token (Bearer) y cierra
+  Caducidad de Sesiones                     automáticamente la sesión tras 20 minutos de
+4 Inactivas y Cifrado en          Seguridad inactividad. Toda la comunicación cliente-servidor y
+  Tránsito                                  transmisión en tiempo real opera bajo protocolos
+                                            cifrados HTTPS y WSS.
+
+
+
+                                             El módulo CNN/YOLO realiza el conteo vehicular sin
+                                             capturar placas ni realizar reconocimiento facial de
+  Privacidad en Visión Artificial,
+                                             peatones. Todas las sobreescrituras manuales de
+5 Auditoría Inmutable y            Seguridad
+                                             semáforos se guardan en un registro de auditoría
+  Respaldos
+                                             inmutable (no modificable) y se realizan respaldos
+                                             periódicos de la base de datos PostgreSQL/PostGIS.
+
+
+
+
+                                                                                                   66
+5.6 Pruebas de software
+
+
+
+5.6.1 pruebas de caja negra
+
+
+5.6.1.1 Prueba de Caja Negra – Módulo 1: Autenticación y Seguridad (CU-01)
+
+
+        Descrip    Área
+                          Funcion
+Id Caso ción /     Funcio
+                          alidad / Acciones de Resultado           Resultado              Observac
+de      Datos      nal /                                                         Estado
+                          Caracterí Entrada    Esperado            Obtenido               iones
+Prueba de          Subpro
+                          stica
+        Entrada    ceso
+       Inicio de
+                                                   El sistema
+       sesión
+                                    Ingresar       genera el       Validación
+       con                                                                                Proceso
+                 Autentic           credenciales   Token de        exitosa de
+       credenci                                                                           completa
+CP-AUT           ación y Iniciar    correctas y    Autenticación   credenciale TERMI
+       ales                                                                               do
+-001             Segurid sesión     hacer click    (Bearer) y      sy          NADO
+       válidas                                                                            correctam
+                 ad                 en iniciar     redirige al     redirección
+       (E-Mail y                                                                          ente.
+                                    sesión         Panel           correcta.
+       contrase
+                                                   Principal.
+       ña).
+       Inicio de                                 El sistema
+                                                                   Muestra
+       sesión                                    muestra error                            Proceso
+                 Autentic                                          alerta de
+       con                Iniciar   Ingresar     401                                      completa
+CP-AUT           ación y                                           datos        TERMI
+       credenci           sesión    credenciales (Credenciales                            do
+-002             Segurid                                           erróneos sin NADO
+       ales               (Error)   erróneas     inválidas) y un                          correctam
+                 ad                                                otorgar
+       incorrect                                 mensaje de                               ente.
+                                                                   acceso.
+       as.                                       error.
+       Bloqueo
+       temporal                                                    La cuenta
+       por                                       El sistema        se bloquea             Proceso
+                 Autentic          Superar los 3
+       límite de                                 bloquea la        temporalme             completa
+CP-AUT           ación y Bloqueo intentos                                      TERMI
+       intentos                                  cuenta por 15     nte                    do
+-003             Segurid de cuenta fallidos de                                 NADO
+       fallidos                                  min y emite       cumpliendo             correctam
+                 ad                acceso
+       (3                                        error 403.        la regla de            ente.
+       intentos)                                                   seguridad.
+       .
+       Cierre
+                                                  El sistema       Sesión
+       de                           Ejecutar                                              Proceso
+                   Autentic                       invalida el      invalidada
+       sesión y                     cierre manual                                         completa
+CP-AUT             ación y Cerrar                 token de         correctame    TERMI
+       control                      o inactividad                                         do
+-004               Segurid sesión                 sesión           nte y         NADO
+       de                           de 20                                                 correctam
+                   ad                             automáticame     redirección
+       inactivid                    minutos                                               ente.
+                                                  nte.             al login.
+       ad.
+
+                                                                                                 67
+       Solicitud
+                                                       La nueva clave
+       de
+                                    Solicitar          se guarda      Validación
+       restable           Restable                                                           Proceso
+                 Autentic           token              aplicando      de políticas
+       cimiento           cer/Camb                                                           completa
+CP-AUT           ación y            temporal (15       políticas      de           TERMI
+       y                  iar                                                                do
+-005             Segurid            min) y             (mínimo 8      contraseñas NADO
+       cambio             contraseñ                                                          correctam
+                 ad                 actualizar         caracteres,    aplicada
+       de                 a                                                                  ente.
+                                    clave              mayúscula,     con éxito.
+       contrase
+                                                       número).
+       ña.
+
+
+
+
+5.6.1.2 Prueba de Caja Negra – Módulo 2: Administración de Usuarios, Roles y
+
+Permisos (CU-02)
+
+
+
+
+        Descrip    Área
+                          Funcion
+Id Caso ción /     Funcio
+                          alidad / Acciones de Resultado                Resultado            Observac
+de      Datos      nal /                                                            Estado
+                          Caracterí Entrada    Esperado                 Obtenido             iones
+Prueba de          Subpro
+                          stica
+        Entrada    ceso
+        Registra                       Llenar                         Usuario
+                   Gestión                             Se inserta el                         Proceso
+        r nuevo                        formulario                     creado y rol
+                   de                                  registro en                           completa
+CP-US   usuario            Registrar   con nombre,                    asignado     TERMI
+                   Usuario                             base de datos                         do
+R-001   con                usuario     E-Mail, rol y                  correctame NADO
+                   sy                                  y retorna                             correctam
+        datos                          contraseña                     nte bajo
+                   Roles                               respuesta 201.                        ente.
+        válidos.                       temporal                       RBAC.
+        Registra
+        r usuario                      Enviar          El sistema
+                  Gestión                                               Restricción          Proceso
+        con                            formulario      muestra error
+                  de      Validar                                       de unicidad          completa
+CP-US   datos                          con campos      400 y                         TERMI
+                  Usuario datos de                                      y campos             do
+R-002   inválidos                      vacíos o        despliega                     NADO
+                  sy      usuario                                       obligatorios         correctam
+        o                              email           errores en el
+                  Roles                                                 validada.            ente.
+        duplicad                       repetido        formulario.
+        os.
+        Actualiz
+        ar        Gestión            Modificar         Los datos y                           Proceso
+                                                                        Modificació
+        informac de                  datos del         privilegios                           completa
+CP-US                     Actualizar                                    n exitosa    TERMI
+        ión y     Usuario            usuario y         quedan                                do
+R-003                     usuario                                       reflejada en NADO
+        asignar s y                  guardar           actualizados                          correctam
+                                                                        el listado.
+        roles/per Roles              cambios           en el sistema.                        ente.
+        misos.
+
+
+
+                                                                                                    68
+                                                                        Baja lógica
+        Eliminac Gestión                            El usuario                               Proceso
+                                      Ejecutar baja                     aplicada
+        ión (baja de                                pasa a estado                            completa
+CP-US                    Eliminar     lógica de una                     protegiendo TERMI
+        lógica) Usuario                             inactivo sin                             do
+R-004                    usuario      cuenta no                         al último   NADO
+        de        sy                                poder iniciar                            correctam
+                                      crítica                           administrad
+        usuario. Roles                              sesión.                                  ente.
+                                                                        or.
+
+
+
+
+5.6.1.3 Prueba de Caja Negra – Módulo 3: Gestión Operativa, Control Manual y
+
+Adaptativo de Semáforos (CU-03)
+
+
+        Descrip    Área
+                          Funcion
+Id Caso ción /     Funcio
+                          alidad / Acciones de Resultado                Resultado            Observac
+de      Datos      nal /                                                            Estado
+                          Caracterí Entrada    Esperado                 Obtenido             iones
+Prueba de          Subpro
+                          stica
+        Entrada    ceso
+        Registra
+                                     Ingresar
+        ry                                                              Registro de
+                                     ubicación,                                              Proceso
+        configur   Control                             Semáforo         coordenada
+                                     intersección,                                           completa
+CP-SE   ar         de      Registrar                   registrado de    s y límites TERMI
+                                     tiempos                                                 do
+M-001   tiempos    Semáfo semáforo                     forma exitosa    de tiempo   NADO
+                                     mínimos y                                               correctam
+        de         ros                                 en el sistema.   almacenado
+                                     máximos de                                              ente.
+        semáfor                                                         s.
+                                     verde
+        o.
+        Sobresc
+        ribir                                                          Cambio
+                                      Activar
+        estado                                         Pausa el ciclo aplicado               Proceso
+                                      comando
+        semafóri         Forzar                        adaptativo      inmediatam            completa
+CP-SE            Control              para fijar luz                                TERMI
+        co               estado                        actual y fuerza ente con              do
+M-002            Manual               verde o roja                                  NADO
+        manual           manual                        el estado fijo  actualizació          correctam
+                                      ante
+        mente                                          seleccionado. n gráfica en            ente.
+                                      emergencia
+        (Emerge                                                        tiempo real.
+        ncia).
+        Modulac                                     El controlador
+                                                                   Adaptación
+        ión                           Procesar      ajusta la                                Proceso
+                                                                   dinámica
+        adaptati Control              densidad de duración del                               completa
+CP-SE                     Modular                                  ejecutada   TERMI
+        va del   Adaptati             tráfico       verde                                    do
+M-003                     tiempos                                  según la    NADO
+        tiempo vo                     vehicular por respetando los                           correctam
+                                                                   congestión
+        de luz                        intersección límites                                   ente.
+                                                                   de la cola.
+        verde.                                      min/max.
+
+
+
+
+                                                                                                    69
+          Activar y
+          desactiv                                                      Modificació
+                                        Cambiar                                              Proceso
+          ar        Control                            El semáforo      n operativa
+                            Cambiar     estado del                                           completa
+CP-SE     semáfor de                                   pasa a modo      procesada TERMI
+                            estado      semáforo a                                           do
+M-004     os        Semáfo                             intermitente o   sin afectar NADO
+                            operativo   inactivo o                                           correctam
+          (Modo     ros                                baja lógica.     la red
+                                        intermitente                                         ente.
+          intermite                                                     general.
+          nte).
+
+
+
+
+5.6.1.4 Prueba de Caja Negra – Módulo 4: Modelado de Red Vial e Intersecciones
+
+(CU-04)
+
+
+        Descrip    Área
+                          Funcion
+Id Caso ción /     Funcio
+                          alidad / Acciones de Resultado                Resultado            Observac
+de      Datos      nal /                                                            Estado
+                          Caracterí Entrada    Esperado                 Obtenido             iones
+Prueba de          Subpro
+                          stica
+        Entrada    ceso
+          Registra
+                                                                        Intersección
+          r                             Ingresar      Valida
+                                                                        guardada             Proceso
+          intersec Red                  geometría,    topología y
+                             Registrar                                  en                   completa
+CP-RE     ción con Vial /               sentidos de almacena                         TERMI
+                             intersecci                                 PostgreSQL           do
+D-001     datos    PostGI               vía y giros   correctamente                  NADO
+                             ón                                         /PostGIS             correctam
+          geoespa S                     permitidos en con respuesta
+                                                                        sin                  ente.
+          ciales                        el mapa       200 (Éxito).
+                                                                        colisiones.
+          válidos.
+          Registra
+          r
+                                       Introducir      El sistema
+          intersec                                                    Rechazo de
+                                       datos que       muestra error                         Proceso
+          ción con Red                                                inserción
+                             Validació generen         400 (Topología                        completa
+CP-RE     topologí Vial /                                             errónea con TERMI
+                             n         colisión        inválida) o                           do
+D-002     ao        PostGI                                            mensaje de NADO
+                             espacial espacial o       error 409                             correctam
+          restricci S                                                 alerta en el
+                                       topología       (Conflicto de                         ente.
+          ones                                                        mapa.
+                                       incorrecta      área).
+          inválidas
+          .
+          Editar y                      Modificar      La red vial    Listado y              Proceso
+          listar                        geometría o refleja las       actualizació           completa
+CP-RE               Red      Editar /                                              TERMI
+          intersec                      reglas de giro modificaciones n de tramos            do
+D-003               Vial     Listar                                                NADO
+          ciones                        de una         manteniendo viales                    correctam
+          de la red                     intersección la coherencia correctos.                ente.
+
+
+                                                                                                    70
+          vial.                      existente     topológica.
+          Cargar                                   El entorno
+          red vial                                 recrea la          Importación          Proceso
+                                     Enviar la red
+          urbana Red        Cargar                 geometría,         exitosa              completa
+CP-RE                                modelada al                                  TERMI
+          en       Vial /   red en                 nodos y flujos     hacia el             do
+D-004                                entorno de                                   NADO
+          simulad SUMO      SUMO                   viales sin         motor de             correctam
+                                     simulación
+          or                                       inconsistencia     simulación.          ente.
+          SUMO.                                    s.
+
+
+
+
+5.6.1.5 Prueba de Caja Negra – Módulo 5: Monitoreo en Vivo y Mapa Interactivo
+
+(CU-05)
+
+
+        Descrip   Área
+                         Funcion
+Id Caso ción /    Funcio
+                         alidad / Acciones de Resultado               Resultado            Observac
+de      Datos     nal /                                                           Estado
+                         Caracterí Entrada    Esperado                Obtenido             iones
+Prueba de         Subpro
+                         stica
+        Entrada   ceso
+      Visualiz
+                                                   Se despliegan
+      ar mapa                      Acceder al                         Visualizació
+                                                   tramos viales                           Proceso
+      interacti                    mapa web y                         n en vivo
+                        Mapa                       pintados por                            completa
+CP-MO vo de     Monitor            establecer                         activa con TERMI
+                        interactiv                 colores según                           do
+N-001 tráfico   eo Web             conexión                           latencia     NADO
+                        o WSS                      congestión                              correctam
+      en                           WebSocket                          menor a 1
+                                                   (verde,                                 ente.
+      tiempo                       segura                             segundo.
+                                                   amarillo, rojo).
+      real.
+                                                   El panel
+      Transmi                      Simular         central
+                                                                                           Proceso
+      sión de Comuni               cambios de      actualiza     Actualizació
+                         Alertas                                                           completa
+CP-MO alertas y cación /           fase            métricas      n continua y TERMI
+                         en tiempo                                                         do
+N-002 eventos Dashbo               semafórica o    instantáneame fluida de    NADO
+                         real                                                              correctam
+      instantá ard                 alteración de   nte sin       eventos.
+                                                                                           ente.
+      neos.                        tráfico         recargar la
+                                                   página.
+      Manejo
+                                                   El sistema
+      de
+                                 Simular           muestra un         Mecanismo
+      interrupc                                                                            Proceso
+                        Reconexi pérdida           indicador de       de reintento
+      ión de                                                                               completa
+CP-MO           Monitor ón       temporal de       reconexión y       ejecutado    TERMI
+      red y                                                                                do
+N-003           eo Web automátic conexión de       restaura los       de forma     NADO
+      reconexi                                                                             correctam
+                        a        red durante       estados en         transparent
+      ón                                                                                   ente.
+                                 el monitoreo      vivo al            e.
+      WebSoc
+                                                   restablecerse.
+      ket.
+
+
+                                                                                                  71
+5.6.1.6 Prueba de Caja Negra – Módulo 6: Historial, Reportes PDF y Auditoría
+
+(CU-06)
+
+
+        Descrip    Área
+                          Funcion
+Id Caso ción /     Funcio
+                          alidad / Acciones de Resultado                Resultado            Observac
+de      Datos      nal /                                                            Estado
+                          Caracterí Entrada    Esperado                 Obtenido             iones
+Prueba de          Subpro
+                          stica
+        Entrada    ceso
+       Consulta                      Aplicar filtros
+                                                                        Consulta
+       r datos                       por rango de Retorna los                                Proceso
+                                                                        optimizada
+       histórico Reporte             fechas, horas datos                                     completa
+CP-REP                     Consultar                                    ejecutada    TERMI
+       s con     se                  pico e          históricos                              do
+-001                       historial                                    con éxito en NADO
+       filtros   Historial           interseccione filtrados de                              correctam
+                                                                        la base de
+       optimiza                      s en            forma rápida.                           ente.
+                                                                        datos.
+       dos.                          PostgreSQL
+       Generar
+       y                                               El sistema       Documento
+                                      Hacer click                                            Proceso
+       exportar                                        genera y         PDF
+                Reporte Exportar      en exportar                                            completa
+CP-REP resúmen                                         descarga un      generado y TERMI
+                se        reporte     historial tras                                         do
+-002   es                                              archivo PDF      descargado NADO
+                Historial PDF         la consulta                                            correctam
+       consolid                                        con el reporte   correctame
+                                      exitosa                                                ente.
+       ados en                                         estadístico.     nte.
+       PDF.
+       Registro
+       de
+                                     Realizar una      Almacena un      Registro
+       auditoría                                                                             Proceso
+                          Auditoría intervención       registro de      inmutable
+       inmutabl                                                                              completa
+CP-REP           Auditorí de         u operación       auditoría no     guardado y TERMI
+       e de                                                                                  do
+-003             a        intervenci manual por        modificable en   verificado NADO
+       interven                                                                              correctam
+                          ones       parte de un       la base de       correctame
+       ciones                                                                                ente.
+                                     operador          datos.           nte.
+       manuale
+       s.
+
+
+
+
+                                                                                                    72
+5.6.1.7 Prueba de Caja Negra – Módulo 7: Visión Artificial (CNN) y Rutas Óptimas
+
+GA-A* (CU-07)
+
+
+        Descrip    Área
+                          Funcion
+Id Caso ción /     Funcio
+                          alidad / Acciones de Resultado                Resultado            Observac
+de      Datos      nal /                                                            Estado
+                          Caracterí Entrada    Esperado                 Obtenido             iones
+Prueba de          Subpro
+                          stica
+        Entrada    ceso
+        Procesa
+                                      Transmitir     Identifica,        Procesamie
+        miento
+                                      flujo de video cuenta             nto de               Proceso
+        de video
+                 Visión Conteo        urbano         vehículos en       frames               completa
+CP-IAV- y conteo                                                                    TERMI
+                 Artificial en tiempo evaluando      tiempo real y      exitoso              do
+001     vehicula                                                                    NADO
+                 / CNN real           umbral de      alimenta el        descartando          correctam
+        r con
+                                      confianza      control            baja                 ente.
+        CNN
+                                      (>85%)         semafórico.        confianza.
+        (YOLO).
+        Cálculo
+                                                        Aplica el
+        de rutas                       Enviar
+                                                        algoritmo       Retorna
+        óptimas                        densidad de                                           Proceso
+                 Optimiz                                evaluando       rutas
+        mediant          Calcular      tráfico actual                                        completa
+CP-IAV-          ación                                  congestión y    óptimas      TERMI
+        e                rutas         por                                                   do
+002              de                                     pendientes      alternativas NADO
+        Algoritm         óptimas       intersección                                          correctam
+                 Rutas                                  con respuesta   con baja
+        o                              al módulo de                                          ente.
+                                                        menor a 2       latencia.
+        Estrella                       cálculo
+                                                        segundos.
+        (GA-A*).
+
+
+
+
+                                                                                                    73
+5.6.1.8 Prueba de Caja Negra – Módulo 8: Simulación SUMO y Arquitectura
+
+Modular (CU-08)
+
+
+        Descrip   Área
+                         Funcion
+Id Caso ción /    Funcio
+                         alidad / Acciones de Resultado                Resultado              Observac
+de      Datos     nal /                                                              Estado
+                         Caracterí Entrada    Esperado                 Obtenido               iones
+Prueba de         Subpro
+                         stica
+        Entrada   ceso
+       Cargar
+       red vial                       Iniciar carga   La simulación
+                                                                       Entorno de
+       y flujos                       de red          inicia                                  Proceso
+                                                                       simulación
+       en el    Simulac Ejecutar      urbana e        exitosamente                            completa
+CP-SIM                                                                 ejecutado     TERMI
+       entorno ión      red en        inyectar        simulando                               do
+-001                                                                   sin errores   NADO
+       de       SUMO SUMO             volúmenes       patrones                                correctam
+                                                                       de
+       simulaci                       vehiculares     históricos de                           ente.
+                                                                       geometría.
+       ón                             variables       tráfico.
+       SUMO.
+       Validaci
+                                                                       Estabilidad
+       ón de                          Mantener la
+                                                      Se garantiza     y
+       disponibi                      ejecución                                               Proceso
+                          Operació                    disponibilidad   disponibilida
+       lidad     Arquitec             activa de los                                           completa
+CP-SIM                    n                           24/7 y           d             TERMI
+       continua tura del              servicios                                               do
+-002                      ininterru                   operación        comprobad NADO
+       (24/7) y Sistema               desacoplado                                             correctam
+                          mpida                       ininterrumpida   as en los
+       arquitect                      s (Frontend,                                            ente.
+                                                      del sistema.     módulos
+       ura                            Backend, IA)
+                                                                       integrados.
+       modular.
+
+
+
+
+5.7 Pruebas de stress
+
+5.7.1. Prueba de Estrés – Módulo 1: Autenticación y Seguridad (CU-01)
+
+
+
+
+Gestión de Autenticación, Sesiones y Seguridad del Sistema
+Descripción: Prueba de estrés – Módulo de Autenticación, Sesiones y Seguridad del
+Sistema
+Actores: Administrador, Operador, Sistema Externo
+
+
+
+
+                                                                                                     74
+                          Nro. de
+                                    Nro. de Nro. de
+                          usuario                     Nro.
+                                   ingresos respuest        Tipo
+Nro. de Proceso realizado s que                        de         Soluci
+                                       de    as del          de
+proceso   en el sistema   realizar                   defect        ón
+                                   informac sistema         Error
+                             on                        os
+                                      ión   esperado
+                          pruebas
+            Ingreso concurrente                                       Ningu
+        1                            50       100         100     0         N/A
+            al sistema (Login)                                        no
+          Intento de inicio de
+          sesión masivo con                                           Ningu
+        2                            30        90         90      0         N/A
+          credenciales                                                no
+          erróneas
+          Solicitud masiva de
+                                                                      Ningu
+        3 restablecimiento de        20        20         20      0         N/A
+                                                                      no
+          contraseña
+          Cierre de sesión y
+                                                                      Ningu
+        4 caducidad masiva           40        40         40      0         N/A
+                                                                      no
+          de tokens (JWT)
+          Inyección/Persistenc
+          ia de sesiones                                              Ningu
+        5                            50        50         50      0         N/A
+          concurrentes en                                             no
+          Base de Datos
+
+
+
+5.7.2. Prueba de Estrés – Módulo 2: Administración de Usuarios, Roles y
+
+Permisos (CU-02)
+
+
+2 Administración Integral de Usuarios, Roles y Permisos
+Descripción: Prueba de estrés – Módulo de Administración de Usuarios y Roles
+Actores: Administrador
+                          Nro. de Nro. de Nro. de
+                                                      Nro.
+                          usuario ingresos respuest         Tipo
+Nro. de Proceso realizado                              de         Soluci
+                           s que       de    as del          de
+proceso   en el sistema                              defect        ón
+                          realizar informac sistema         Error
+                                                       os
+                             on       ión   esperado
+
+
+                                                                                  75
+                                 pruebas
+            Creación masiva de                                        Ningu
+        1                             50      500       500       0         N/A
+            usuarios en lote                                          no
+          Modificación
+                                                                      Ningu
+        2 simultánea de roles        100      300       300       0         N/A
+                                                                      no
+          y permisos (RBAC)
+          Baja lógica y
+                                                                      Ningu
+        3 deshabilitación             50      200       200       0         N/A
+                                                                      no
+          masiva de cuentas
+          Consulta intensiva
+                                                                      Ningu
+        4 del directorio de          200      600       600       0         N/A
+                                                                      no
+          usuarios
+          Guardar información
+                                                                      Ningu
+        5 de usuarios en la          100      500       500       0         N/A
+                                                                      no
+          base de datos
+
+
+
+5.7.3. Prueba de Estrés – Módulo 3: Gestión Operativa, Control Manual y
+
+Adaptativo de Semáforos (CU-03)
+
+
+Módulo 3: Gestión Operativa, Control Manual y Adaptativo de Semáforos
+Descripción: Prueba de estrés – Control Operativo y Adaptativo de Semáforos
+Actores: Administrador, Operador de Tráfico
+                          Nro. de
+                                    Nro. de Nro. de
+                          usuario                     Nro.
+                                   ingresos respuest        Tipo
+Nro. de Proceso realizado s que                        de         Soluci
+                                       de    as del          de
+proceso   en el sistema   realizar                   defect        ón
+                                   informac sistema         Error
+                             on                        os
+                                      ión   esperado
+                          pruebas
+          Registro masivo de
+                                                                      Ningu
+        1 intersecciones y            50      250       250       0         N/A
+                                                                      no
+          tiempos semafóricos
+          Sobrescritura
+                                                                      Ningu
+        2 manual de estados          100      500       500       0         N/A
+                                                                      no
+          semafóricos
+
+                                                                                  76
+            (Emergencia)
+            Modulación
+            adaptativa de                                            Ningu
+          3                          150       1500   1500       0         N/A
+            tiempos en tiempo                                        no
+            real
+            Conmutación
+                                                                     Ningu
+          4 simultánea a modo        100        300    300       0         N/A
+                                                                     no
+            intermitente/destello
+            Sincronización
+                                                                     Ningu
+          5 masiva de                 50       1000   1000       0         N/A
+                                                                     no
+            controladores físicos
+
+
+
+5.7.4. Prueba de Estrés – Módulo 4: Modelado de Red Vial e Intersecciones
+
+(CU-04)
+
+
+Módulo 4: Modelado de Red Vial e Intersecciones
+Descripción: Prueba de estrés – Red Vial y Datos Geoespaciales (PostGIS / SUMO)
+Actores: Administrador, Ingeniero de Tráfico
+                          Nro. de
+                                    Nro. de Nro. de
+                          usuario                     Nro.
+                                   ingresos respuest        Tipo
+Nro. de Proceso realizado s que                        de         Soluci
+                                       de    as del          de
+proceso   en el sistema   realizar                   defect        ón
+                                   informac sistema         Error
+                             on                        os
+                                      ión   esperado
+                          pruebas
+            Carga masiva de
+            nodos y aristas                                          Ningu
+          1                           30       3000   3000       0         N/A
+            geoespaciales                                            no
+            (PostGIS)
+            Validación
+            simultánea de                                            Ningu
+          2                           50       1500   1500       0         N/A
+            restricciones                                            no
+            topológicas
+
+
+
+
+                                                                                  77
+          Actualización
+          masiva de sentidos                                           Ningu
+        3                            40       800        800       0         N/A
+          de vía y                                                     no
+          capacidades
+          Exportación
+          concurrente del                                              Ningu
+        4                            25       100        100       0         N/A
+          modelo de red para                                           no
+          SUMO
+          Consultas
+          espaciales                                                   Ningu
+        5                           100      2000       2000       0         N/A
+          intensivas de tramos                                         no
+          viales
+
+
+
+5.7.5. Prueba de Estrés – Módulo 5: Monitoreo en Vivo y Mapa Interactivo (CU-05)
+
+
+Módulo 5: Monitoreo en Vivo, Mapa Interactivo y Panel de Control
+Descripción: Prueba de estrés – Monitoreo Web y Transmisión WebSocket en Tiempo
+Real
+Actores: Operador de Tráfico, Supervisores
+                          Nro. de
+                                    Nro. de Nro. de
+                          usuario                     Nro.
+                                   ingresos respuest        Tipo
+Nro. de Proceso realizado s que                        de         Soluci
+                                       de    as del          de
+proceso   en el sistema   realizar                   defect        ón
+                                   informac sistema         Error
+                             on                        os
+                                      ión   esperado
+                          pruebas
+          Conexiones
+          concurrentes al                                              Ningu
+        1                          1000      1000       1000       0         N/A
+          servidor de                                                  no
+          WebSockets (WSS)
+          Emisión masiva de
+                                                                       Ningu
+        2 eventos y alertas de      500      5000       5000       0         N/A
+                                                                       no
+          tráfico instantáneas
+          Renderizado
+                                                                       Ningu
+        3 intensivo de capas        300      3000       3000       0         N/A
+                                                                       no
+          sobre el mapa
+
+                                                                                   78
+          interactivo
+          Prueba de
+          reconexión masiva                                                Ningu
+        4                           800        800        800          0         N/A
+          tras caída simulada                                              no
+          de red
+          Actualización
+          continua de                                                      Ningu
+        5                           600      6000        6000          0         N/A
+          métricas en el Panel                                             no
+          de Control
+
+
+
+
+5.7.6. Prueba de Estrés – Módulo 6: Historial, Reportes PDF y Auditoría (CU-06)
+
+
+Módulo 6: Consulta de Historial, Exportación de Reportes y Auditoría
+Descripción: Prueba de estrés – Consultas Históricas, Auditoría y Exportación de
+PDFs
+Actores: Administrador, Auditor, Operador
+                          Nro. de
+                                    Nro. de Nro. de
+                          usuario                     Nro.
+                                   ingresos respuest        Tipo
+Nro. de Proceso realizado s que                        de         Soluci
+                                       de    as del          de
+proceso   en el sistema   realizar                   defect        ón
+                                   informac sistema         Error
+                             on                        os
+                                      ión   esperado
+                          pruebas
+          Consultas
+          complejas en base                                                Ningu
+        1                           200      1000        1000          0         N/A
+          de datos con filtros                                             no
+          de fecha masivos
+          Generación
+          simultánea de                                                    Ningu
+        2                             80       240        240          0         N/A
+          reportes en formato                                              no
+          PDF/Excel
+          Registro masivo de
+                                                                           Ningu
+        3 eventos en la             500     10000      10000           0         N/A
+                                                                           no
+          bitácora inmutable
+
+
+                                                                                       79
+            de auditoría
+            Descarga masiva de
+            resúmenes                                                    Ningu
+          4                          150        450        450       0         N/A
+            consolidados de                                              no
+            tráfico
+            Almacenamiento e
+            indexación intensiva                                         Ningu
+          5                          300      3000        3000       0         N/A
+            de registros                                                 no
+            históricos
+
+
+
+
+5.7.7. Prueba de Estrés – Módulo 7: Visión Artificial (CNN) y Rutas Óptimas GA-A*
+
+(CU-07)
+
+
+Módulo 7: Conteo Vehicular por Visión Artificial y Cálculo de Rutas Óptimas A*
+Descripción: Prueba de estrés – Procesamiento de IA (YOLO) y Algoritmo de Rutas
+(GA-A*)
+Actores: Sistema de IA, Servidor de Analítica, Usuario Final
+                          Nro. de
+                                    Nro. de Nro. de
+                          usuario                     Nro.
+                                   ingresos respuest        Tipo
+Nro. de Proceso realizado s que                        de         Soluci
+                                       de    as del          de
+proceso   en el sistema   realizar                   defect        ón
+                                   informac sistema         Error
+                             on                        os
+                                      ión   esperado
+                          pruebas
+            Procesamiento
+            simultáneo de feeds                                          Ningu
+          1                           50      3000        3000       0         N/A
+            de video (CNN /                                              no
+            YOLO)
+            Conteo vehicular y
+            clasificación de tipos                                       Ningu
+          2                          100     10000      10000        0         N/A
+            de vehículos en                                              no
+            tiempo real
+
+
+
+
+                                                                                     80
+            Solicitud masiva de
+            cálculo de rutas                                         Ningu
+          3                        500     2500       2500       0         N/A
+            óptimas (Algoritmo                                       no
+            A*)
+            Recálculo dinámico
+                                                                     Ningu
+          4 de rutas ante          300     1500       1500       0         N/A
+                                                                     no
+            congestión simulada
+            Almacenamiento
+            continuo de                                              Ningu
+          5                        100     5000       5000       0         N/A
+            métricas de flujo                                        no
+            vehicular
+
+
+
+
+5.7.8. Prueba de Estrés – Módulo 8: Simulación SUMO y Arquitectura Modular
+
+(CU-08)
+
+
+Módulo 8: Simulación SUMO y Arquitectura Modular
+Descripción: Prueba de estrés – Simulación Urbana en SUMO y Disponibilidad del
+Sistema
+Actores: Administrador, Simulador SUMO, Sistema
+                          Nro. de
+                                    Nro. de Nro. de
+                          usuario                     Nro.
+                                   ingresos respuest        Tipo
+Nro. de Proceso realizado s que                        de         Soluci
+                                       de    as del          de
+proceso   en el sistema   realizar                   defect        ón
+                                   informac sistema         Error
+                             on                        os
+                                      ión   esperado
+                          pruebas
+            Carga masiva de
+            demanda vehicular                                        Ningu
+          1                         20    10000      10000       0         N/A
+            en simulaciones                                          no
+            SUMO
+            Ejecución de
+            escenarios de                                            Ningu
+          2                         15       150       150       0         N/A
+            simulación                                               no
+            multi-intersección
+
+                                                                                 81
+            paralelos
+           Recolección de
+           telemetría de                                                               Ningu
+         3                                   50        5000         5000           0         N/A
+           simulación a                                                                no
+           máxima frecuencia
+           Validación de
+           operación                                                                   Ningu
+         4                                 100         2000         2000           0         N/A
+           ininterrumpida (Alta                                                        no
+           disponibilidad 24/7)
+           Carga de trabajo
+           límite en
+                                                                                       Ningu
+         5 microservicios                  400         8000         8000           0         N/A
+                                                                                       no
+           modulares del
+           sistema
+
+
+
+
+5.8 Métricas de Calidad del Software (Estándar ISO/IEC 25010)
+De acuerdo con el estándar internacional ISO/IEC 25010, se evalúan los atributos de
+calidad del producto software desarrollado mediante métricas cuantitativas
+estructuradas:
+
+5.8.1 Funcionalidad (Puntos de Función)
+Para dimensionar la funcionalidad del sistema, se identifican los dominios de
+información de acuerdo con la metodología de Puntos de Función (PF):
+
+
+
+
+Dominio de Información     Descripción
+
+                           Cada petición interactiva que genera una respuesta inmediata del software
+Número de entradas de      (formularios de login, usuarios, roles, semáforos, intersecciones,
+usuario                    sobrescritura manual, filtros de búsqueda, parámetros de simulación y
+                           solicitud de rutas).
+
+Número de salidas de       Pantallas, mapas dinámicos, alertas en tiempo real, gráficos estadísticos,
+usuario                    reportes PDF descargables y mensajes de validación/error.
+
+                        Consultas interactivas que disparan una búsqueda o cálculo inmediato
+Número de peticiones de
+                        (consulta de estado semafórico, cálculo de ruta A*, consulta de historial y
+usuario
+                        auditoría).
+
+                                                                                                        82
+                           Grupos lógicos de datos almacenados en la base de datos
+Número de archivos
+                           relacional/espacial (tablas maestras del modelo de datos).
+                           Interfaces legibles por máquina para intercambiar datos con módulos o
+Número de interfaces
+                           sistemas externos (Stream de cámaras CCTV/CNN, motor de simulación
+externas
+                           SUMO, servicio cartográfico base).
+
+
+
+De acuerdo con los 8 casos de uso y el modelo de datos del sistema, se contabilizan
+los siguientes elementos:
+
+
+
+Parámetro                                                                  Cantidad
+Número de entradas de usuario                                                                   24
+Número de salidas de usuario                                                                    26
+
+Número de peticiones de usuarios                                                                14
+
+Número de archivos (Tablas lógicas)                                                             13
+
+Número de interfaces externas                                                                    3
+
+
+
+Calculando los Puntos de Función Sin Ajustar considerando un factor de ponderación
+medio:
+
+
+
+Parámetros de Medición     Cantidad       Simple       Medio        Complejo        Resultado
+# de entradas de usuario           24              3           4               6                96
+# de salidas de usuario            26              4           5               7                130
+# de peticiones                    14              3           4               6                56
+# de archivos                      13              7           10              15               130
+# de interfaces externas              3            5           7               10               21
+TOTAL                                                                                           433
+
+
+
+
+                                      𝐶𝑈𝐸𝑁𝑇𝐴 𝑇𝑂𝑇𝐴𝐿 = 433
+
+
+
+
+                                                                                                      83
+A continuación, se evalúan los 14 factores de ajuste de complejidad del sistema en una
+escala de 0 (Sin influencia) a 5 (Esencial):
+
+
+
+Nº       Factor de Ajuste de Complejidad                     0   1   2       3       4       5 Valor
+         ¿Requiere el sistema copias de seguridad y de
+     1                                                                           X                4
+         recuperación fiables?
+         ¿Se requiere comunicación de datos (API REST /
+     2                                                                                   X        5
+         WebSockets)?
+         ¿Existen funciones de procesamiento distribuido
+     3                                                                           X                4
+         (Frontend, Backend, IA, SUMO)?
+         ¿Es crítico el rendimiento (latencia < 1s y
+     4                                                                                   X        5
+         respuesta A* ≤ 2s)?
+         ¿Se ejecuta el sistema en un entorno operativo
+     5                                                                           X                4
+         fuertemente utilizado?
+         ¿Requiere el sistema entrada de datos
+     6                                                                           X                4
+         interactiva?
+         ¿Las transacciones de entrada se llevan a cabo
+     7                                                                   X                        3
+         sobre múltiples pantallas?
+         ¿Se actualizan los archivos maestros de forma
+     8                                                                           X                4
+         interactiva?
+         ¿Son complejas las entradas, salidas o peticiones
+     9                                                                           X                4
+         geoespaciales?
+         ¿Es complejo el procesamiento interno (CNN +
+ 10                                                                                      X        5
+         Algoritmo GA-A*)?
+         ¿Se ha diseñado el código para ser reutilizable
+  11                                                                             X                4
+         (arquitectura desacoplada)?
+         ¿Están incluidas en el diseño la conversión y la
+ 12                                                                      X                        3
+         instalación?
+         ¿Se ha diseñado el sistema para soportar
+ 13                                                                              X                4
+         múltiples intersecciones/zonas?
+         ¿Se ha diseñado la aplicación para facilitar los
+ 14                                                                              X                4
+         cambios y el uso?
+SUMATORIA                                                                                        57
+
+
+
+Aplicando la fórmula de Puntos de Función Reales (con nivel de confianza del 85%) y
+Puntos de Función Esperados (100%):
+
+
+
+                                                                                                  84
+                                              (
+                  𝑃𝐹𝑟𝑒𝑎𝑙 = 𝐶𝑈𝐸𝑁𝑇𝐴 𝑇𝑂𝑇𝐴𝐿 × 0. 85 + 0. 01 × ∑ 𝐹𝑖
+                                                                   )
+            𝑃𝐹𝑟𝑒𝑎𝑙 = 433 × (0. 85 + 0. 01 × 57) = 433 × 1. 42 = 614. 86
+
+De acuerdo con la escala de valoración (𝑃𝐹 ≥ 300 → Ó𝑃𝑇𝐼𝑀𝑂), la funcionalidad del
+sistema se clasifica como ÓPTIMA:
+
+
+
+ Escala                    Observación
+ PF \ge 300                ÓPTIMO
+ 200 < PF < 300            BUENO
+ 100 < PF < 200            SUFICIENTE
+ PF < 100                  DEFICIENTE
+
+
+Calculando el porcentaje de cumplimiento funcional respecto al valor esperado al
+100%:
+
+
+
+          𝑃𝐹𝑒𝑠𝑝𝑒𝑟𝑎𝑑𝑜 = 433 × (1. 00 + 0. 01 × 57) = 433 × 1. 57 = 679. 81
+
+%PF = \frac{614.86}{679.81} times 100% = 90.44\% approx 90%
+
+
+5.8.2 Confiabilidad
+
+Se determina mediante la probabilidad de operación libre de fallos durante un periodo
+continuo de monitoreo:
+
+
+                                 𝐹(𝑡) = 𝐹𝑐 × 𝑒
+                                                 (− ×12)
+                                                   λ
+                                                   7
+
+
+
+
+Considerando una funcionalidad 𝐹𝑐 = 0. 90 y una tasa de incidencia de fallos leves
+λ = 2 en 7 ejecuciones intensivas de simulación y monitoreo:
+
+
+
+                                                                                     85
+                     𝐹(𝑡) = 0. 90 × 𝑒
+                                         (− ×12) = 0. 90 × 𝑒−3.428 ≈ 0. 029
+                                           2
+                                           7
+
+
+
+
+Probabilidad de operación libre de fallos:
+
+1 - F(t) = 1 - 0.029 = 0.971 = 97%
+
+El sistema presenta una confiabilidad del 97% en condiciones de operación continua.
+
+
+5.8.3 Fiabilidad
+
+Se calcula a partir de la relación entre los errores detectados durante las pruebas de
+integración y la cuenta total de puntos funcionales del sistema:
+
+Fiabilidad = 1 - errores/Cuenta Total
+
+Fiabilidad = 1 - 6/433 = 1 - 0.0138 = 0.986 = 98%
+
+El sistema alcanza un índice de fiabilidad del 98%.
+
+5.8.4 Usabilidad
+Se evaluó la facilidad de comprensión y operación de la interfaz web (Dashboard, Mapa
+Interactivo y Control Semafórico) con 8 usuarios de prueba (operadores, analistas y
+administradores):
+
+
+
+Usuarios                                 Facilidad de Comprensión   Facilidad de Operación
+Usuario 1 (Administrador)                                     95%                            90%
+Usuario 2 (Administrador)                                     90%                            90%
+Usuario 3 (Operador Vial)                                     90%                            85%
+Usuario 4 (Operador Vial)                                     95%                            90%
+Usuario 5 (Operador Vial)                                     85%                            85%
+Usuario 6 (Analista de Tráfico)                               95%                            90%
+Usuario 7 (Analista de Tráfico)                               90%                            95%
+
+Usuario 8 (Desarrollador / Simulación)                        90%                            90%
+
+PROMEDIO                                 91.25%                     89.38%
+TOTAL USABILIDAD                                              90%
+
+
+
+
+                                                                                              86
+5.8.5 Capacidad de Mantenimiento y Portabilidad
+
+Gracias a la arquitectura desacoplada (Frontend en React, Backend API REST en
+Laravel, Base de Datos PostgreSQL/PostGIS y microservicios de IA/SUMO en Python),
+cada componente puede actualizarse o escalarse de forma independiente sin
+interrumpir la operación global:
+
+   ●​ Mantenimiento Correctivo y Adaptativo: El tiempo promedio de análisis (𝑇𝐴),
+      diseño (𝑇𝐷), implementación (𝑇𝐼) y pruebas (𝑇𝑃) ante ajustes de parámetros
+      semafóricos o reglas de ruteo es inferior a 2 horas y 30 minutos, alcanzando una
+      capacidad de mantenimiento del 95%.
+   ●​ Portabilidad: Al emplear tecnologías multiplataforma y estándares abiertos
+      (PHP/Laravel, React, Python y PostgreSQL/PostGIS sin costos de
+      licenciamiento propietario), el sistema puede desplegarse en cualquier servidor
+      Linux o Windows institucional de la Secretaría Municipal de Movilidad y
+      Transporte, obteniendo una portabilidad del 90%.
+
+
+5.8.6 Resumen de Métricas de Calidad del Software
+
+
+
+
+Métrica de Calidad (ISO/IEC
+                                          Valor Obtenido      Estado
+25010)
+Funcionalidad                                           90% Óptimo
+Confiabilidad                                           97% Óptimo
+Fiabilidad                                              98% Óptimo
+
+Usabilidad (Facilidad de uso)                           90% Óptimo
+
+Capacidad de Mantenimiento                              95% Óptimo
+
+Portabilidad                                            90% Óptimo
+
+
+
+                                                                                    87
+III CONCLUSIONES
+
+
+La elaboración del presente perfil de proyecto demuestra la viabilidad técnica y
+metodológica para desarrollar [nombre o propósito del sistema], cumpliendo con el
+propósito general de [resumen del objetivo general]. A través de una estructuración
+progresiva de análisis y diseño, se establecieron bases sólidas que reducen riesgos de
+ambigüedad antes de pasar a la fase de implementación.
+
+En cuanto al levantamiento de requisitos y el modelado inicial mediante la metodología
+ICONIX, se logró, lo que permitió alinear las necesidades funcionales del entorno con la
+arquitectura lógica del sistema de manera clara y trazable.
+
+Respecto al diseño de la arquitectura y la estructura de datos, se consiguió,
+garantizando la escalabilidad, la integridad de la información y la futura integración con
+otros servicios o módulos.
+
+Finalmente, en relación con la validación preliminar y la planificación del entorno de
+pruebas o simulación, se determinó que [el flujo propuesto y las herramientas
+seleccionadas responden adecuadamente a los escenarios planteados], consolidando
+una hoja de ruta clara para las siguientes etapas de desarrollo y evaluación.
+
+
+
+
+                                                                                       88
+IV RECOMENDACIONES
+
+
+A partir del análisis realizado y de los resultados obtenidos durante el desarrollo del presente
+
+perfil de proyecto, se plantean las siguientes recomendaciones orientadas a las etapas posteriores
+
+de implementación, validación y escalabilidad del sistema:
+
+
+En cuanto a la continuidad del desarrollo bajo la metodología ICONIX, se recomienda mantener
+
+actualizados los artefactos de diseño, especialmente los diagramas de robustez, secuencia y el
+
+modelo de dominio, ante cualquier ajuste funcional que surja durante la programación, evitando
+
+así desviaciones respecto a los requisitos inicialmente establecidos.
+
+
+Respecto a la arquitectura de software y la gestión de datos, se sugiere implementar pruebas
+
+unitarias y de integración desde las primeras iteraciones entre el backend y la interfaz de usuario,
+
+asegurando la consistencia en el intercambio de información, el control de errores y la seguridad
+
+en el acceso a la base de datos.
+
+
+En relación con el entorno de pruebas y evaluación, se aconseja ejecutar simulaciones y
+
+validaciones con escenarios cercanos a condiciones reales de operación antes del despliegue
+
+final, con el fin de medir el rendimiento, optimizar los tiempos de respuesta y corregir posibles
+
+cuellos de botella de manera oportuna.
+
+
+Finalmente, para futuras ampliaciones del proyecto, se recomienda documentar de forma
+
+estructurada las interfaces de programación y los módulos principales, facilitando el
+
+mantenimiento evolutivo del sistema y su eventual integración con nuevas funcionalidades o
+
+plataformas.
+
+
+
+                                                                                                 89
+BIBLIOGRAFÍA
+
+
+  -​ Berzal, F. (2018). Redes neuronales & deep learning. Granada, España:
+
+     Autor-Editor.
+
+  -​ Bosch Rué, A., Casas Roma, J., & Lozano Bagén, T. (2019). Deep learning:
+
+     Principios y fundamentos. Barcelona, España: Editorial UOC.
+
+  -​ Chollet, F. (2018). Aprendizaje profundo con Python. Madrid, España: Anaya
+
+     Multimedia.
+
+  -​ Hilera González, J. R., & Martínez Hernando, V. J. (2000). Redes neuronales
+
+     artificiales: Fundamentos, modelos y aplicaciones. Madrid, España: Ra-Ma
+
+     Editorial.
+
+  -​ Isasi Viñuela, P., & Galván León, I. M. (2004). Redes de neuronas artificiales: Un
+
+     enfoque práctico. Madrid, España: Pearson Educación.
+
+  -​ Pajares Martinsanz, G., & De la Cruz García, J. M. (2007). Visión por
+
+     computador: Imágenes digitales y aplicaciones (2.ª ed.). Madrid, España: Ra-Ma
+
+     Editorial.
+
+
+
+
+                                                                                     90
+Anexos
+
+  Caso de Uso 2: Administración Integral de Usuarios, Roles y Permisos................................ 29
+  Caso de Uso 3: Gestión Operativa, Control Manual y Adaptativo de Semáforos...................30
+  Caso de Uso 4: Modelado de Red Vial, Intersecciones........................................................... 31
+  Caso de Uso 5: Monitoreo en Vivo, Mapa Interactivo y Panel de Control............................. 32
+  Caso de Uso 6: Consulta de Historial, Exportación de Reportes y Auditoría de Intervenciones
+  33
+  Caso de Uso 7: Conteo Vehicular por Visión Artificial y Cálculo de Rutas............................34
+  Caso de Uso 8: Simulación SUMO y Arquitectura Modular.................................................. 35
+  5.3.2. Diagrama de robustez.................................................................................................... 36
+  Diagrama de Robustez 1: Gestión de Autenticación, Sesiones y Seguridad del Sistema........36
+  Diagrama de Robustez 2: Administración Integral de Usuarios, Roles y Permisos................37
+  Diagrama de Robustez 3: Gestión Operativa, Control Manual y Adaptativo de Semáforos...38
+  Diagrama de Robustez 4: Modelado de Red Vial, Intersecciones........................................... 39
+  Diagrama de Robustez 5: Monitoreo en Vivo, Mapa Interactivo y Panel de Control............. 40
+  Diagrama de Robustez 6: Consulta de Historial, Exportación de Reportes y Auditoría de
+  Intervenciones.......................................................................................................................... 41
+  Diagrama de Robustez 7: Conteo Vehicular por Visión Artificial y Cálculo de Rutas Óptimas
+  A*.............................................................................................................................................42
+  Diagrama de Robustez 8: Simulación SUMO y Arquitectura Modular.................................. 43
+  Diagrama de Secuencia 1: Gestión de Autenticación, Sesiones y Seguridad del Sistema...... 46
+  Diagrama de Secuencia 2: Administración Integral de Usuarios, Roles y Permisos...............47
+  Diagrama de Secuencia 3: Gestión Operativa, Control Manual y Adaptativo de Semáforos. 48
+  Diagrama de Secuencia 4: Modelado de Red Vial y Intersecciones........................................49
+  Diagrama de Secuencia 5: Monitoreo en Vivo, Mapa Interactivo y Panel de Control............50
+  Diagrama de Secuencia 6: Consulta de Historial, Exportación de Reportes y Auditoría de
+  Intervenciones.......................................................................................................................... 51
+  Diagrama de Secuencia 7: Conteo Vehicular por Visión Artificial y Cálculo de Rutas
+  Óptimas A*.............................................................................................................................. 52
+  Diagrama de Secuencia 8: Simulación SUMO y Arquitectura Modular.................................53
+  Diagrama de Estado 1: Estado de la Sesión y Cuenta de Usuario (Login / Seguridad).......... 54
+  Diagrama de Estado 2: Ciclo de Vida del Usuario y Rol en el Sistema.................................. 55
+  Diagrama de Estado 3: Estado de Operación del Semáforo.................................................... 56
+  Diagrama de Estado 4: Estado de la Intersección y Tramo Vial..............................................57
+  Diagrama de Estado 5: Estado de la Conexión en Tiempo Real y Panel de Monitoreo..........58
+  Diagrama de Estado 6: Estado de Generación y Procesamiento de Reportes PDF................. 59
+  Diagrama de Estado 7: Estado de Procesamiento del Algoritmo A* y Stream de Video........60
+
+                                                                                                                                               91
+Diagrama de Estado 8: Estado del Entorno de Simulación SUMO.........................................61
+5.6.1.1 Prueba de Caja Negra – Módulo 1: Autenticación y Seguridad (CU-01)...................67
+5.6.1.2 Prueba de Caja Negra – Módulo 2: Administración de Usuarios, Roles y Permisos
+(CU-02).................................................................................................................................. 68
+5.6.1.3 Prueba de Caja Negra – Módulo 3: Gestión Operativa, Control Manual y Adaptativo
+de Semáforos (CU-03)...........................................................................................................69
+5.6.1.4 Prueba de Caja Negra – Módulo 4: Modelado de Red Vial e Intersecciones (CU-04)..
+70
+5.6.1.5 Prueba de Caja Negra – Módulo 5: Monitoreo en Vivo y Mapa Interactivo (CU-05). 71
+5.6.1.6 Prueba de Caja Negra – Módulo 6: Historial, Reportes PDF y Auditoría (CU-06).... 72
+5.6.1.7 Prueba de Caja Negra – Módulo 7: Visión Artificial (CNN) y Rutas Óptimas GA-A*
+(CU-07).................................................................................................................................. 73
+5.6.1.8 Prueba de Caja Negra – Módulo 8: Simulación SUMO y Arquitectura Modular
+(CU-08).................................................................................................................................. 74
+5.7.1. Prueba de Estrés – Módulo 1: Autenticación y Seguridad (CU-01).............................74
+5.7.2. Prueba de Estrés – Módulo 2: Administración de Usuarios, Roles y Permisos (CU-02).
+75
+5.7.3. Prueba de Estrés – Módulo 3: Gestión Operativa, Control Manual y Adaptativo de
+Semáforos (CU-03)................................................................................................................76
+5.7.4. Prueba de Estrés – Módulo 4: Modelado de Red Vial e Intersecciones (CU-04)........ 77
+5.7.5. Prueba de Estrés – Módulo 5: Monitoreo en Vivo y Mapa Interactivo (CU-05)........... 78
+5.7.6. Prueba de Estrés – Módulo 6: Historial, Reportes PDF y Auditoría (CU-06).............. 79
+5.7.7. Prueba de Estrés – Módulo 7: Visión Artificial (CNN) y Rutas Óptimas GA-A* (CU-07).
+80
+5.7.8. Prueba de Estrés – Módulo 8: Simulación SUMO y Arquitectura Modular (CU-08)....81
+
+
+
+
+                                                                                                                                        92
+

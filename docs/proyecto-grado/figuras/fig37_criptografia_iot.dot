@@ -1,0 +1,17 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Sobre de protección de telemetría IoT"; rankdir=TB;
+      plain [label="JSON sensor\ntemperatura · humedad · movimiento"];
+      nonce [label="Nonce de 12 bytes\nanti-replay"];
+      aes [shape=component, fillcolor="#DDF0E9", label="AES-128-CCM\ntag de 16 bytes"];
+      hmac [shape=component, fillcolor="#FFF3D6", label="HMAC-SHA256\nsobre nonce+ciphertext+tag"];
+      mqtt [fillcolor="#DCEEF5", label="MQTT JSON\nnode · nonce · blob(hex) · hmac"];
+      plain -> aes; nonce -> aes; aes -> hmac -> mqtt;
+    
+    }

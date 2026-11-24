@@ -1,4 +1,4 @@
-"""Servicio FastAPI de verificación de URLs (lista de dominios + modelo ML).
+"""Servicio FastAPI anti-phishing: URLs (lista de dominios + modelo ML) y correos .eml.
 
 No modifica ni reentrena el modelo: solo carga `models/url_clf.joblib` si existe.
 
@@ -8,45 +8,59 @@ No modifica ni reentrena el modelo: solo carga `models/url_clf.joblib` si existe
 
 from __future__ import annotations
 
+import asyncio
+import base64
+import binascii
 import hmac
+import json
+import logging
 import os
 import sys
+import time
+import uuid
 from pathlib import Path
 from typing import Literal
 
-import joblib
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blocklist import Blocklist  # noqa: E402
-from features.url_features import explain, extract  # noqa: E402
+_HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(_HERE))
+sys.path.insert(0, str(_HERE / "email"))
+import url_scoring  # noqa: E402
+from analyze_email import InvalidEmailError, analyze_email  # noqa: E402
+from events import build_event, publish_event  # noqa: E402
+from url_scoring import (  # noqa: E402,F401  (re-exportados por compatibilidad)
+    MODEL_PATH,
+    PHISH_THRESHOLD,
+    RULE_WEIGHTS,
+    SUSPICIOUS_THRESHOLD,
+    blocklist,
+    load_model,
+    rule_score,
+    score_url,
+    verdict_for,
+)
 
 load_dotenv()
 
-MODEL_PATH = Path(__file__).resolve().parent / "models" / "url_clf.joblib"
-PHISH_THRESHOLD = 0.7
-SUSPICIOUS_THRESHOLD = 0.4
+EML_MAX_BYTES = int(os.getenv("PHISHING_EML_MAX_BYTES", str(10 * 1024 * 1024)))
+ANALYSIS_TIMEOUT_S = float(os.getenv("PHISHING_EMAIL_TIMEOUT", "20"))
+PUBLISH_TIMEOUT_S = 8.0
 
-app = FastAPI(title="SIC-ML anti-phishing", version="0.1.0")
-blocklist = Blocklist()
-_model = None
-_feature_order: list[str] = []
+# Logging estructurado (una línea JSON por análisis) a stdout → logs/phishing.log.
+log = logging.getLogger("sicml.phishing.email")
+if not log.handlers:
+    _h = logging.StreamHandler()
+    _h.setFormatter(logging.Formatter("%(message)s"))
+    log.addHandler(_h)
+    log.setLevel(logging.INFO)
+    log.propagate = False
 
-
-def load_model() -> bool:
-    global _model, _feature_order
-    if not MODEL_PATH.is_file():
-        _model, _feature_order = None, []
-        return False
-    artifact = joblib.load(MODEL_PATH)
-    _model = artifact["model"]
-    _feature_order = list(artifact["features"])
-    return True
-
-
-load_model()
+app = FastAPI(title="SIC-ML anti-phishing", version="0.2.0")
 
 
 def require_key(x_api_key: str | None = Header(default=None)) -> None:
@@ -71,115 +85,176 @@ class CheckResponse(BaseModel):
     notes: list[str]
 
 
-def verdict_for(score: float) -> Literal["phish", "suspicious", "legit"]:
-    if score >= PHISH_THRESHOLD:
-        return "phish"
-    if score >= SUSPICIOUS_THRESHOLD:
-        return "suspicious"
-    return "legit"
-
-
-# Capa heurística determinista: suma de pesos por señal léxica fuerte.
-# Se combina con el modelo: el score final es max(modelo, reglas).
-RULE_WEIGHTS: dict[str, float] = {
-    "typosquat": 0.55,
-    "brand_mismatch": 0.50,
-    "ip_in_host": 0.45,
-    "at_symbol": 0.40,
-    "userinfo": 0.40,
-    "punycode": 0.30,
-    "suspicious_tld": 0.30,
-    "shortener": 0.25,
-    "unusual_port": 0.20,
-    "double_ext": 0.20,
-    "hex_encoding": 0.15,
-    "double_slash_path": 0.10,
-}
-
-
-def rule_score(feats: dict[str, float]) -> float:
-    s = 0.0
-    for key, weight in RULE_WEIGHTS.items():
-        if feats.get(key):
-            s += weight
-    hyph = feats.get("hyphens_registrable", 0)
-    if hyph >= 2:
-        s += 0.20
-    elif hyph == 1 and (feats.get("brand_mismatch") or feats.get("typosquat")):
-        s += 0.15
-    if feats.get("subdomains", 0) >= 3:
-        s += 0.15
-    words = feats.get("suspicious_words", 0)
-    if words >= 2:
-        s += 0.15
-    elif words == 1:
-        s += 0.05
-    if feats.get("brand_in_path") and not feats.get("brand_in_registrable"):
-        s += 0.30
-    if not feats.get("https"):
-        s += 0.10
-    if feats.get("host_entropy", 0) >= 3.8:
-        s += 0.15
-    if feats.get("longest_label", 0) >= 20:
-        s += 0.10
-    return min(s, 1.0)
-
-
 @app.get("/health")
 def health() -> dict:
     return {
         "ok": True,
-        "model_loaded": _model is not None,
+        "model_loaded": url_scoring.model_loaded(),
         "blocklist_domains": len(blocklist),
+        "eml_max_bytes": EML_MAX_BYTES,
     }
 
 
 @app.post("/check-url", response_model=CheckResponse, dependencies=[Depends(require_key)])
 def check_url(body: CheckRequest) -> CheckResponse:
-    url = body.url.strip()
-    feats = extract(url)
-    notes: list[str] = []
-    # Explicación minuciosa (letra a letra) de las señales detectadas.
-    notes.extend(explain(url))
+    return CheckResponse(**score_url(body.url))
 
-    model_score: float | None = None
-    if _model is not None:
-        vec = [[float(feats[k]) for k in _feature_order]]
-        model_score = float(_model.predict_proba(vec)[0][1])
-    else:
-        notes.append("Modelo no cargado: ejecuta `python phishing/train.py`.")
 
-    match = blocklist.lookup(url)
-    if len(blocklist) == 0:
-        notes.append("Lista vacía: ejecuta `python phishing/blocklist.py --refresh`.")
+# ---------------------------------------------------------------- correo .eml
 
-    rules = rule_score(feats)
-    if rules >= PHISH_THRESHOLD:
-        notes.append(f"Reglas heurísticas alcanzaron {rules:.2f} (≥ {PHISH_THRESHOLD}).")
 
-    if match:
-        verdict, score, source = "phish", 1.0, "blocklist"
-        notes.append(f"Dominio presente en la lista de phishing: {match}.")
-    else:
-        candidates = [s for s in (model_score, rules) if s is not None]
-        if candidates:
-            combined = max(candidates)
-            source = "model" if (model_score or 0) >= rules else "rules"
-            verdict, score = verdict_for(combined), combined
-        else:
-            verdict, score, source = "unknown", None, "none"
-
-    return CheckResponse(
-        url=url,
-        verdict=verdict,
-        score=score,
-        source=source,
-        blocklist_match=match,
-        model_score=model_score,
-        rule_score=rules,
-        features={k: float(v) for k, v in feats.items()},
-        notes=notes,
+def _log(request_id: str, started: float, status: int, **extra) -> None:
+    log.info(
+        json.dumps(
+            {
+                "event": "email_analysis",
+                "request_id": request_id,
+                "status": status,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 1),
+                **extra,
+            },
+            ensure_ascii=False,
+        )
     )
+
+
+def _error(request_id: str, started: float, status: int, detail: str) -> JSONResponse:
+    _log(request_id, started, status, error=detail)
+    return JSONResponse(
+        status_code=status,
+        content={"detail": detail, "request_id": request_id},
+        headers={"X-Request-ID": request_id},
+    )
+
+
+def _too_big(n: int) -> str:
+    return f"El correo supera el límite de {EML_MAX_BYTES // (1024 * 1024)} MB ({n} bytes)."
+
+
+async def _read_eml(request: Request) -> bytes:
+    """Lee el .eml desde multipart (campo `file`) o JSON ({"eml_base64": "..."}).
+
+    Lanza HTTPException con el código adecuado (400/413/415).
+    """
+    declared = request.headers.get("content-length")
+    # Margen para la sobrecarga de multipart/base64 (~4/3).
+    if declared and declared.isdigit() and int(declared) > EML_MAX_BYTES * 4 // 3 + 64 * 1024:
+        raise HTTPException(status_code=413, detail=_too_big(int(declared)))
+
+    ctype = (request.headers.get("content-type") or "").lower()
+    if ctype.startswith("multipart/form-data"):
+        try:
+            form = await request.form(max_files=1, max_fields=5)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"multipart inválido: {exc}") from exc
+        upload = form.get("file")
+        if upload is None or isinstance(upload, str):
+            raise HTTPException(status_code=400, detail="Falta el archivo en el campo 'file'.")
+        name = (upload.filename or "").lower()
+        if name and not name.endswith((".eml", ".txt", ".msg")) and "message/rfc822" not in (upload.content_type or ""):
+            raise HTTPException(status_code=415, detail="Sube un archivo .eml (message/rfc822).")
+        if name.endswith(".msg"):
+            raise HTTPException(status_code=415, detail="Formato .msg de Outlook no soportado: expórtalo como .eml.")
+        data = await upload.read(EML_MAX_BYTES + 1)
+    elif ctype.startswith("application/json"):
+        try:
+            body = await request.json()
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail="JSON inválido.") from exc
+        b64 = body.get("eml_base64") if isinstance(body, dict) else None
+        if not isinstance(b64, str) or not b64.strip():
+            raise HTTPException(status_code=400, detail="Falta 'eml_base64' con el contenido del .eml en base64.")
+        if len(b64) > (EML_MAX_BYTES + 2) * 4 // 3 + 4:
+            raise HTTPException(status_code=413, detail=_too_big(len(b64) * 3 // 4))
+        try:
+            data = base64.b64decode(b64.strip(), validate=False)
+        except (binascii.Error, ValueError) as exc:
+            raise HTTPException(status_code=400, detail="'eml_base64' no es base64 válido.") from exc
+    else:
+        raise HTTPException(
+            status_code=415,
+            detail="Usa multipart/form-data (campo 'file') o application/json ({'eml_base64': ...}).",
+        )
+
+    if len(data) > EML_MAX_BYTES:
+        raise HTTPException(status_code=413, detail=_too_big(len(data)))
+    if not data.strip():
+        raise HTTPException(status_code=400, detail="El archivo está vacío.")
+    return data
+
+
+_EML_OPENAPI = {
+    "requestBody": {
+        "required": True,
+        "content": {
+            "multipart/form-data": {
+                "schema": {"type": "object", "properties": {"file": {"type": "string", "format": "binary"}}, "required": ["file"]}
+            },
+            "application/json": {
+                "schema": {"type": "object", "properties": {"eml_base64": {"type": "string"}}, "required": ["eml_base64"]}
+            },
+        },
+    }
+}
+
+
+@app.post("/analyze-email", dependencies=[Depends(require_key)], openapi_extra=_EML_OPENAPI)
+async def analyze_email_endpoint(
+    request: Request,
+    publish: bool = True,
+    x_request_id: str | None = Header(default=None),
+) -> JSONResponse:
+    """Analiza un .eml: cabeceras + URLs del cuerpo + score/veredicto global.
+
+    Si el veredicto es `suspicious` o `phish` (y `publish=true`), publica el
+    evento normalizado en Elasticsearch (`sicml-events`) y en PostgreSQL (`alerts`).
+    """
+    request_id = (x_request_id or "").strip()[:64] or uuid.uuid4().hex
+    started = time.perf_counter()
+
+    try:
+        data = await _read_eml(request)
+    except HTTPException as exc:
+        return _error(request_id, started, exc.status_code, str(exc.detail))
+
+    try:
+        result = await asyncio.wait_for(
+            run_in_threadpool(analyze_email, data, request_id=request_id),
+            timeout=ANALYSIS_TIMEOUT_S,
+        )
+    except InvalidEmailError as exc:
+        return _error(request_id, started, 422, str(exc))
+    except asyncio.TimeoutError:
+        return _error(request_id, started, 504, f"El análisis superó el tiempo máximo ({ANALYSIS_TIMEOUT_S:.0f} s).")
+    except Exception as exc:  # error inesperado: no filtrar trazas al cliente
+        log.exception("analyze-email falló")
+        return _error(request_id, started, 500, f"Error interno al analizar el correo ({type(exc).__name__}).")
+
+    event_info: dict = {"published": False, "event": None}
+    if result["verdict"] in ("suspicious", "phish"):
+        event = build_event(result)
+        event_info["event"] = event
+        if publish:
+            try:
+                destinations = await asyncio.wait_for(run_in_threadpool(publish_event, event), timeout=PUBLISH_TIMEOUT_S)
+                event_info.update(published=True, **destinations)
+            except asyncio.TimeoutError:
+                event_info["error"] = "Tiempo agotado publicando el evento."
+    result["event"] = event_info
+    result["duration_ms"] = round((time.perf_counter() - started) * 1000, 1)
+
+    _log(
+        request_id,
+        started,
+        200,
+        verdict=result["verdict"],
+        score=result["score"],
+        urls=result["url_stats"]["total"],
+        size_bytes=result["email"]["size_bytes"],
+        es_indexed=(event_info.get("elasticsearch") or {}).get("indexed"),
+        pg_alert_id=(event_info.get("postgres") or {}).get("alert_id"),
+    )
+    return JSONResponse(content=result, headers={"X-Request-ID": request_id})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+digraph G {
+      graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Paquetes del módulo administrativo", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      identity [label="identidad
+Usuarios · roles · sesiones", shape="folder"];
+      alerts [label="alertas
+Consulta · estado · baja lógica", shape="folder"];
+      reports [label="reportes
+Filtros · exportación · resumen", shape="folder"];
+      audit [label="auditoria
+Trazabilidad de acciones", shape="folder"];
+      persistence [label="persistencia
+Repositorios · migraciones", shape="folder"];
+      identity -> audit; alerts -> audit; reports -> audit;
+      identity -> persistence; alerts -> persistence; reports -> persistence;
+    
+    }

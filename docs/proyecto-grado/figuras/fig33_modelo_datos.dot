@@ -1,0 +1,22 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Modelo entidad–relación simplificado de PostgreSQL"; rankdir=LR;
+      node [shape=record, fontsize=8, fillcolor="white"];
+      profiles [fillcolor="#DCEEF5", label="{profiles|PK id: uuid\lemail: text (único)\lrole: user_role\ldeleted_at: timestamptz\lis_active: bool\l}"];
+      devices [label="{devices|PK id: uuid\lnode_id: text (único)\lstatus: device_status\lFK owner_id: uuid\lmetadata: jsonb\l}"];
+      alerts [label="{alerts|PK id: uuid\lmodule / attack_type\lseverity: alert_severity\lscore: double\lFK created_by: uuid\lpayload: jsonb\l}"];
+      scans [label="{scans|PK id: uuid\ltarget_url / scan_type\lstatus / risk_level\lFK created_by: uuid\lfindings: jsonb\l}"];
+      models [label="{models|PK id: uuid\lname / version / algorithm\lmetrics: jsonb\lis_deployed: bool\lFK created_by: uuid\l}"];
+      reports [label="{reports|PK id: uuid\lreport_type / summary\lcontent: jsonb\lFK created_by: uuid\l}"];
+      audit [fillcolor="#FFF3D6", label="{audit_logs|PK id: uuid\lFK actor_id: uuid\laction / entity_table\lentity_id: uuid\ldetails: jsonb\lcreated_at: timestamptz\l}"];
+      profiles -> devices [label="1 : 0..*", arrowhead=crow]; profiles -> alerts [label="1 : 0..*", arrowhead=crow];
+      profiles -> scans [label="1 : 0..*", arrowhead=crow]; profiles -> models [label="1 : 0..*", arrowhead=crow];
+      profiles -> reports [label="1 : 0..*", arrowhead=crow]; profiles -> audit [label="1 : 0..*", arrowhead=crow];
+    
+    }

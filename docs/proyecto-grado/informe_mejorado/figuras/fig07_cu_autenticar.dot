@@ -1,0 +1,17 @@
+digraph G {
+      graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Caso de uso: autenticar usuario", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      actor [label="Usuario", shape="rect", fillcolor="#FBE9D0"];
+      subgraph cluster_system {
+        label="SIC-ML"; color="#2E6F9E"; style="rounded"; fontname="DejaVu Sans";
+        a0 [label="Iniciar sesión", shape="ellipse", fillcolor="white", width="2.65", height="1.05"]; a1 [label="Cerrar sesión", shape="ellipse", fillcolor="white", width="2.65", height="1.05"]; a2 [label="Recuperar acceso", shape="ellipse", fillcolor="white", width="2.65", height="1.05"];
+      }
+      actor -> a0; actor -> a1; actor -> a2;
+      system [label="Servicio de autenticación", shape="component", fillcolor="#DDEEDF"];
+a0 -> system [style="dashed", label="invoca"];
+    
+    }

@@ -1,0 +1,32 @@
+digraph G {
+      graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Arquitectura general del compromiso mínimo", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      subgraph cluster_input { label="Captura y usuarios"; color="#2E6F9E"; style="rounded";
+        suricata [label="Suricata
+Eventos EVE JSON", shape="component"];
+        users [label="Administrador
+Analista de seguridad", shape="rect", fillcolor="#FBE9D0"];
+      }
+      subgraph cluster_services { label="Servicios SIC-ML"; color="#2E6F9E"; style="rounded";
+        ingest [label="Normalización
+y validación", shape="rect"];
+        ml [label="Inferencia ML
+Modelo seleccionado", shape="rect"];
+        web [label="Next.js + API
+Usuarios, alertas y reportes", shape="rect"];
+      }
+      subgraph cluster_data { label="Persistencia y visualización"; color="#2E6F9E"; style="rounded";
+        pg [label="PostgreSQL
+Usuarios y alertas", shape="cylinder"];
+        elk [label="Elasticsearch + Kibana
+Eventos y observabilidad", shape="cylinder"];
+      }
+      suricata -> ingest -> ml -> web;
+      users -> web [label="HTTPS"];
+      ingest -> elk; web -> pg; web -> elk;
+    
+    }

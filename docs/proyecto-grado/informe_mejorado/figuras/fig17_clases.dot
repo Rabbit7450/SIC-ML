@@ -1,0 +1,35 @@
+digraph G {
+      graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Diagrama de clases del dominio", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      Usuario [label="{Usuario|+id: UUID
++nombre: str
++correo: str
++activo: bool|+asignarRol()
++desactivar()}", shape="record", fillcolor="white"];
+      Rol [label="{Rol|+id: UUID
++nombre: str
++permisos: JSON|+autoriza()}", shape="record", fillcolor="white"];
+      Evento [label="{EventoRed|+id: UUID
++timestamp: datetime
++payload: JSON|+normalizar()}", shape="record", fillcolor="white"];
+      Alerta [label="{Alerta|+id: UUID
++severidad: enum
++estado: enum
++deleted_at: datetime|+cambiarEstado()
++bajaLogica()}", shape="record", fillcolor="white"];
+      Reporte [label="{Reporte|+id: UUID
++periodo: rango
++formato: enum|+generar()
++exportar()}", shape="record", fillcolor="white"];
+      Auditoria [label="{Auditoria|+id: UUID
++accion: str
++fecha: datetime|+registrar()}", shape="record", fillcolor="white"];
+      Rol -> Usuario [label="1..*"]; Evento -> Alerta [label="0..1"];
+      Usuario -> Alerta [label="gestiona"]; Usuario -> Reporte [label="genera"];
+      Usuario -> Auditoria [label="registra"];
+    
+    }

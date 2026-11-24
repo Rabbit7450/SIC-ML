@@ -1,0 +1,27 @@
+digraph G {
+      graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Pipeline de entrenamiento, evaluación e inferencia", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      data [label="NSL-KDD
+Entrenamiento y prueba oficial", shape="folder"];
+      clean [label="Limpieza
+Duplicados · tipos · faltantes", shape="rect"];
+      split [label="Separación estratificada
+Entrenamiento / validación / prueba", shape="rect"];
+      prep [label="Preprocesamiento
+One-hot + StandardScaler", shape="rect"];
+      models [label="Modelos
+Random Forest · SVM · MLP", shape="rect"];
+      metrics [label="Evaluación
+Precisión · recall · F1 · FPR
+Matriz de confusión", shape="rect"];
+      select [label="Selección documentada
+Mejor F1 de ataque y latencia", shape="rect", fillcolor="#DDEEDF"];
+      inference [label="Inferencia en línea
+Evento → clase → alerta", shape="rect"];
+      data -> clean -> split -> prep -> models -> metrics -> select -> inference;
+    
+    }

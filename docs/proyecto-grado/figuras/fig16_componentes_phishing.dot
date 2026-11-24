@@ -1,0 +1,22 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Componentes del subsistema anti-phishing"; rankdir=TB;
+      route [fillcolor="#DCEEF5", label="Adaptador web\napp/api/phishing/email"];
+      api [fillcolor="#DCEEF5", label="Adaptador HTTP\nphishing/api.py"];
+      app [fillcolor="#FFF3D6", label="Caso de uso\nanalyze_email.analyze_email()"];
+      headers [label="Autenticación\ncheck_headers"];
+      extract [label="Extracción y normalización\nextract_urls"];
+      score [label="Clasificación\nurl_scoring.score_url()"];
+      event [label="Evento y publicación\nevents.build_event/publish_event"];
+      model [label="Artefactos ML\nurl_clf.joblib + blocklist"];
+      stores [label="ES sicml-events\nPostgreSQL alerts/scans"];
+      route -> api -> app; app -> headers; app -> extract; app -> score;
+      score -> model; app -> event; event -> stores;
+    
+    }

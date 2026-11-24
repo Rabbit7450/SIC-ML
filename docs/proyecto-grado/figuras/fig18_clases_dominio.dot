@@ -1,0 +1,21 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Modelo conceptual del núcleo (clases y puertos)"; rankdir=LR;
+      node [shape=record, fillcolor="white"];
+      Analysis [label="{Analysis|+ requestId: UUID\l+ score: float\l+ verdict: Verdict\l|+ summarize()\l}"];
+      UrlFinding [label="{UrlFinding|+ url: URL\l+ score: float\l+ verdict: Verdict\l|}"];
+      AuthResult [label="{AuthResult|+ spf: Result\l+ dkim: Result\l+ dmarc: Result\l|}"];
+      Event [label="{SecurityEvent|+ module: Module\l+ severity: Severity\l+ attackType: string\l|+ validate()\l}"];
+      EventPort [shape=box, fillcolor="#FFF3D6", label="<<interface>>\nEventPublisher"];
+      AlertPort [shape=box, fillcolor="#FFF3D6", label="<<interface>>\nAlertRepository"];
+      Analysis -> UrlFinding [arrowhead=diamond, label="0..*"];
+      Analysis -> AuthResult [arrowhead=diamond]; Analysis -> Event [label="genera"];
+      Event -> EventPort [style=dashed, arrowhead=open]; Event -> AlertPort [style=dashed, arrowhead=open];
+    
+    }

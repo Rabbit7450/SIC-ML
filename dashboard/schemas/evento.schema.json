@@ -12,6 +12,8 @@
     "attack_type": { "type": "string" },
     "severity": { "enum": ["critica", "alta", "media", "baja"] },
     "score": { "type": ["number", "null"] },
+    "source": { "type": "string", "description": "Origen del evento (p. ej. email_analysis)" },
+    "raw": { "type": "object", "description": "Resumen del análisis que generó el evento" },
     "payload": { "type": "object" }
   }
 }

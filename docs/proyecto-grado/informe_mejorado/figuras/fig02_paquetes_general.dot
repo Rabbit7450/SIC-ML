@@ -1,0 +1,22 @@
+digraph G {
+      graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Paquetes generales por capas", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      presentation [label="presentacion
+Páginas · formularios · paneles", shape="folder"];
+      application [label="aplicacion
+Casos de uso · DTO · validación", shape="folder"];
+      domain [label="dominio
+Alerta · Usuario · Evento · Reporte", shape="folder"];
+      infrastructure [label="infraestructura
+Suricata · ML · PostgreSQL · Elasticsearch", shape="folder"];
+      security [label="seguridad
+RBAC · autenticación · auditoría", shape="folder"];
+      presentation -> application -> domain;
+      application -> infrastructure [label="puertos"];
+      security -> presentation [style="dashed"]; security -> application [style="dashed"];
+    
+    }

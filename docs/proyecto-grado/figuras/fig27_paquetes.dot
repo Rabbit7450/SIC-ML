@@ -1,0 +1,28 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Diagrama de paquetes por capas y dependencias permitidas"; rankdir=TB;
+      subgraph cluster_pres { label="PRESENTACIÓN"; color="#2E6F9E";
+        ui [fillcolor="#DCEEF5", label="components/\napp/(dashboard)"];
+        routes [fillcolor="#DCEEF5", label="app/api/*/route.ts"];
+      }
+      subgraph cluster_app { label="APLICACIÓN"; color="#2A6F62";
+        use [fillcolor="#DDF0E9", label="Casos de uso\nanalyze_email · classify · audit"];
+        ports [fillcolor="#FFF3D6", label="Puertos\nEventPublisher · Repositorios"];
+      }
+      subgraph cluster_dom { label="DOMINIO"; color="#66558E";
+        core [fillcolor="#F3F5F7", label="Entidades y políticas\nVerdict · SecurityEvent · Severity"];
+      }
+      subgraph cluster_infra { label="INFRAESTRUCTURA"; color="#D99B2B";
+        adapters [fillcolor="#FFF3D6", label="Adaptadores\nPostgreSQL · ES · MQTT · Joblib"];
+        ext [label="Servicios externos\ny modelos serializados"];
+      }
+      ui -> routes -> use; use -> core; use -> ports; ports -> core [arrowhead=none];
+      adapters -> ports [style=dashed, arrowhead=open]; adapters -> ext;
+    
+    }

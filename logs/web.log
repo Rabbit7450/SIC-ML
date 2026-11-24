@@ -5,4 +5,12 @@ npm notice run next start
    - Network:      http://172.17.0.1:3000
 
  ✓ Starting...
- ✓ Ready in 1912ms
+ ✓ Ready in 2.5s
+npm notice run sic-ml-web@0.1.0 start
+npm notice run next start
+   ▲ Next.js 15.5.28
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.12:3000
+
+ ✓ Starting...
+ ✓ Ready in 3s

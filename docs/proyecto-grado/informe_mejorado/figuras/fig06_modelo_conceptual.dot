@@ -1,0 +1,38 @@
+digraph G {
+      graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Modelo conceptual de datos", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      user [label="USUARIO
+id_usuario
+nombre
+correo
+estado", shape="record", fillcolor="white"];
+      role [label="ROL
+id_rol
+nombre
+permisos", shape="record", fillcolor="white"];
+      event [label="EVENTO_RED
+id_evento
+origen
+fecha
+payload", shape="record", fillcolor="white"];
+      alert [label="ALERTA
+id_alerta
+severidad
+estado
+fecha_deteccion", shape="record", fillcolor="white"];
+      report [label="REPORTE
+id_reporte
+periodo
+formato
+fecha_generacion", shape="record", fillcolor="white"];
+      role -> user [label="asigna", arrowhead="none"];
+      event -> alert [label="origina", arrowhead="none"];
+      user -> alert [label="gestiona", arrowhead="none"];
+      user -> report [label="genera", arrowhead="none"];
+      alert -> report [label="se agrupa en", arrowhead="none"];
+    
+    }

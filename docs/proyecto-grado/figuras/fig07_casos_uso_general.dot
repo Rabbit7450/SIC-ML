@@ -1,0 +1,27 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Diagrama general de casos de uso"; rankdir=LR; newrank=true;
+      node [shape=ellipse, fillcolor="white", width=2.1];
+      admin [shape=box, fillcolor="#FFF3D6", label="Administrador"];
+      analyst [shape=box, fillcolor="#FFF3D6", label="Analista"];
+      viewer [shape=box, fillcolor="#FFF3D6", label="Visualizador"];
+      node [shape=ellipse];
+      auth [label="Autenticarse y\nconsultar panel"];
+      ids [label="Clasificar flujo y\nconsultar modelos"];
+      iot [label="Supervisar nodos\ny telemetría segura"];
+      url [label="Analizar URL y\nregistrar veredicto"];
+      email [label="Analizar correo .eml\ny crear alerta"];
+      report [label="Generar informes y\nconsultar auditoría"];
+      users [label="Administrar usuarios,\nroles y borrado físico"];
+      admin -> auth [arrowhead=none]; analyst -> auth [arrowhead=none]; viewer -> auth [arrowhead=none];
+      analyst -> ids [arrowhead=none]; analyst -> iot [arrowhead=none]; analyst -> url [arrowhead=none]; analyst -> email [arrowhead=none];
+      analyst -> report [arrowhead=none]; admin -> report [arrowhead=none]; admin -> users [arrowhead=none];
+      viewer -> ids [arrowhead=none, style=dashed, label="solo lectura"];
+    
+    }

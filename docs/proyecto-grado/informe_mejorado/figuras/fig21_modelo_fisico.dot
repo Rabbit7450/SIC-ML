@@ -1,0 +1,24 @@
+digraph G {
+      graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Modelo físico: índices, restricciones y retención", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      pg [label="PostgreSQL", shape="cylinder", fillcolor="#DDEEDF"];
+      constraints [label="Restricciones
+PK/FK · UNIQUE(correo)
+CHECK severidad/estado", shape="note"];
+      indexes [label="Índices
+alertas(estado, fecha)
+eventos(timestamp)
+auditoria(usuario, fecha)", shape="note"];
+      views [label="Vistas
+alertas_activas
+reportes_resumen", shape="note"];
+      retention [label="Retención
+Baja lógica + deleted_at
+Respaldo y depuración autorizada", shape="note"];
+      pg -> constraints; pg -> indexes; pg -> views; pg -> retention;
+    
+    }

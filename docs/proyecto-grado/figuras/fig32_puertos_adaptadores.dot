@@ -1,0 +1,26 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Contratos de puertos y adaptadores del núcleo"; rankdir=LR;
+      use [fillcolor="#DDF0E9", label="Casos de uso\nAnalyzeEmail · ClassifyFlow"];
+      subgraph cluster_ports { label="Puertos (interfaces)"; color="#D99B2B";
+        model [shape=box, fillcolor="#FFF3D6", label="UrlClassifier\nscore(url): UrlResult"];
+        event [shape=box, fillcolor="#FFF3D6", label="EventPublisher\npublish(event): Report"];
+        alerts [shape=box, fillcolor="#FFF3D6", label="AlertRepository\nsave(event): AlertId"];
+      }
+      subgraph cluster_adapters { label="Adaptadores reemplazables"; color="#2E6F9E";
+        rf [label="SklearnUrlClassifier"]; rf2 [label="RulesUrlClassifier"];
+        es [label="ElasticsearchPublisher"]; log [label="LogPublisher (pruebas)"];
+        pg [label="PostgresAlertRepository"]; mem [label="InMemoryRepository (pruebas)"];
+      }
+      use -> model; use -> event; use -> alerts;
+      rf -> model [style=dashed, arrowhead=open]; rf2 -> model [style=dashed, arrowhead=open];
+      es -> event [style=dashed, arrowhead=open]; log -> event [style=dashed, arrowhead=open];
+      pg -> alerts [style=dashed, arrowhead=open]; mem -> alerts [style=dashed, arrowhead=open];
+    
+    }

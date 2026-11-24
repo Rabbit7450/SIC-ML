@@ -1,0 +1,34 @@
+Return-Path: <noreply@github.com>
+Received: from out-21.smtp.github.com (out-21.smtp.github.com [192.30.252.204])
+Authentication-Results: mx.example.org;
+ dkim=pass header.i=@github.com header.s=pf2023 header.b=AbCdEf12;
+ spf=pass (example.org: domain of noreply@github.com designates 192.30.252.204 as permitted sender) smtp.mailfrom=noreply@github.com;
+ dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=github.com
+DKIM-Signature: v=1; a=rsa-sha256; d=github.com; s=pf2023; b=AbCdEf12
+From: GitHub <noreply@github.com>
+To: estudiante@example.org
+Subject: [GitHub] Your weekly digest
+Date: Tue, 17 Nov 2026 09:00:00 +0000
+Message-ID: <digest-123@github.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+Hi! Here is your weekly digest.
+Review pull requests: https://github.com/notifications
+Docs: https://docs.github.com/en/get-started.
+
+--b1
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Hi! Here is your weekly digest.</p>
+<p><a href="https://github.com/notifications">Review pull requests</a></p>
+<p><a href="https://docs.github.com/en/get-started#intro">docs.github.com</a></p>
+<img src="https://github.githubassets.com/images/email/logo.png" alt="">
+<a href="mailto:support@github.com">Contact</a>
+</body></html>
+
+--b1--

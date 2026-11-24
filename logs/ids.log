@@ -1,5 +1,21 @@
-INFO:     Started server process [407997]
+INFO:     Started server process [430192]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8088 (Press CTRL+C to quit)
-INFO:     127.0.0.1:43298 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52348 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52392 - "GET /health/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52404 - "POST /classify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37112 - "GET /health/models HTTP/1.1" 200 OK
+INFO:     Started server process [185175]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8088 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33500 - "GET /health/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53302 - "GET /health/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48230 - "GET /health/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47492 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [185175]

@@ -1,0 +1,1136 @@
+[
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 1",
+    "key": "h0"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "1. Introducción",
+    "key": "h1"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.1. Presentación del Problema de Investigación",
+    "key": "h2"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.2. Antecedentes",
+    "key": "h3"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.2.1. Antecedentes de la Institución",
+    "key": "h4"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.2.2. Antecedentes del Problema",
+    "key": "h5"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Árbol del problema: causas, problema central y efectos",
+    "key": "f1"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.2.3. Antecedentes del Proyecto de Investigación",
+    "key": "h7"
+  },
+  {
+    "kind": "heading",
+    "level": 5,
+    "title": "1.2.3.1. Antecedentes Internacionales",
+    "key": "h8"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Antecedentes internacionales y aporte al proyecto",
+    "key": "t1"
+  },
+  {
+    "kind": "heading",
+    "level": 5,
+    "title": "1.2.3.2. Antecedentes nacionales",
+    "key": "h10"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Contexto nacional relacionado con la seguridad de la información",
+    "key": "t2"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.3. Argumentación de la Importancia del Objeto de Estudio",
+    "key": "h12"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Alcance funcional del prototipo y relación entre módulos",
+    "key": "f2"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.4. Novedad Científica",
+    "key": "h14"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 2. Justificación del Proyecto",
+    "key": "h15"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.1. Justificación Técnica",
+    "key": "h16"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Factibilidad técnica por componente",
+    "key": "t3"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.2. Justificación Económica",
+    "key": "h18"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.3. Justificación Social",
+    "key": "h19"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.4. Justificación Legal y Ética",
+    "key": "h20"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 3. Diseño Teórico de la Investigación",
+    "key": "h21"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.1. Problemática",
+    "key": "h22"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Causas y efectos de la fragmentación",
+    "key": "t4"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.2. Formulación del Problema",
+    "key": "h24"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Preguntas específicas de investigación",
+    "key": "t5"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.3. Delimitación de Contenido",
+    "key": "h26"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Alcance incluido y excluido",
+    "key": "t6"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.4. Delimitación Temporal",
+    "key": "h28"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.5. Delimitación Espacial",
+    "key": "h29"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.6. Objetivos",
+    "key": "h30"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.6.1. Objetivo General",
+    "key": "h31"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.6.2. Objetivos Específicos",
+    "key": "h32"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Cadena de consistencia entre problema, objetivo y resultado",
+    "key": "f3"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.7. Matriz de Consistencia",
+    "key": "h34"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Matriz de consistencia entre objetivos, variables e indicadores",
+    "key": "t7"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 4. Metodología de Desarrollo con Scrum",
+    "key": "h36"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.1. Selección del Enfoque Metodológico",
+    "key": "h37"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Comparación de enfoques considerados",
+    "key": "t8"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.2. Elementos del Marco de Trabajo",
+    "key": "h39"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Ciclo de trabajo Scrum aplicado a SIC-ML",
+    "key": "f4"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Roles, eventos y artefactos de Scrum",
+    "key": "f5"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Asignación académica de responsabilidades",
+    "key": "t9"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.3. Eventos y Compromisos",
+    "key": "h43"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Eventos Scrum y aplicación al proyecto",
+    "key": "t10"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.4. Plan de Sprints e Incrementos",
+    "key": "h45"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Plan de referencia de seis sprints de dos semanas",
+    "key": "f6"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Objetivos y entregables de los sprints",
+    "key": "t11"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.5. Gestión de Riesgos",
+    "key": "h48"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Matriz inicial de probabilidad e impacto de los riesgos",
+    "key": "f7"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Registro y tratamiento de riesgos iniciales",
+    "key": "t12"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 5. Descripción del Proyecto",
+    "key": "h51"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.1. Revisión y Análisis de Requisitos con Scrum",
+    "key": "h52"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.1.1. Técnicas de Levantamiento",
+    "key": "h53"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Técnicas de levantamiento de requisitos",
+    "key": "t13"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.1.2. Interesados y Necesidades",
+    "key": "h55"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Interesados del sistema",
+    "key": "t14"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.2. Especificación de Requisitos",
+    "key": "h57"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.2.1. Actores y Permisos",
+    "key": "h58"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Actores y autorización funcional",
+    "key": "t15"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.2.2. Tabla de Requerimientos Funcionales",
+    "key": "h60"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Requisitos funcionales RF-01 a RF-12",
+    "key": "t16"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Requisitos funcionales RF-13 a RF-24",
+    "key": "t17"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.2.3. Requisitos No Funcionales",
+    "key": "h63"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Requisitos no funcionales y criterios medibles",
+    "key": "t18"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.2.4. Historias de Usuario y Product Backlog",
+    "key": "h65"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Product Backlog priorizado",
+    "key": "t19"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.2.5. Tarjetas de Historias y Criterios de Aceptación",
+    "key": "h67"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "HU-01 · Autenticación y autorización",
+    "key": "t20"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "HU-04 · Entrenamiento y evaluación IDS",
+    "key": "t21"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "HU-07 · Telemetría IoT protegida",
+    "key": "t22"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "HU-08 · Detección de replay y frecuencia",
+    "key": "t23"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "HU-11 · Extracción de URLs de correo",
+    "key": "t24"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "HU-12 · Veredicto global de correo",
+    "key": "t25"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "HU-13 · Evento y alerta de correo",
+    "key": "t26"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "HU-18 · Verificación y evidencia",
+    "key": "t27"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.3. Análisis y Diseño del Sistema",
+    "key": "h76"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.1. Diagrama de Casos de Uso",
+    "key": "h77"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Diagrama general de casos de uso por actor y módulo",
+    "key": "f8"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Catálogo de casos de uso principales",
+    "key": "t28"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Casos de uso de identidad, roles y administración",
+    "key": "f9"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Especificación CU-01 · Identidad y administración",
+    "key": "t29"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Casos de uso de detección de intrusiones y modelos",
+    "key": "f10"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Especificación CU-02 · Clasificación IDS y modelos",
+    "key": "t30"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Casos de uso de telemetría IoT protegida",
+    "key": "f11"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Especificación CU-03 · Telemetría IoT protegida",
+    "key": "t31"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Casos de uso de análisis anti-phishing",
+    "key": "f12"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Especificación CU-04 · Análisis anti-phishing",
+    "key": "t32"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Casos de uso de eventos y alertas",
+    "key": "f13"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Especificación CU-05 · Normalización y alertas",
+    "key": "t33"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Casos de uso de informes y control histórico",
+    "key": "f14"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Especificación CU-06 · Historial e informes",
+    "key": "t34"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.3. Diagramas de Alto Nivel",
+    "key": "h92"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Vista de contexto del sistema, C4 nivel 1",
+    "key": "f15"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Vista de contenedores del prototipo, C4 nivel 2",
+    "key": "f16"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Responsabilidades de los contenedores",
+    "key": "t35"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.4. Diagramas de Bajo Nivel",
+    "key": "h96"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Componentes de bajo nivel del subsistema anti-phishing",
+    "key": "f17"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Componentes de bajo nivel del servicio IDS",
+    "key": "f18"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Modelo conceptual de clases del núcleo y puertos",
+    "key": "f19"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Correspondencia entre diseño y código actual",
+    "key": "t36"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.5. Diagramas de Secuencia",
+    "key": "h101"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia de autenticación y autorización por rol",
+    "key": "f20"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia de análisis y persistencia de una URL",
+    "key": "f21"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia de análisis integral de un correo .eml",
+    "key": "f22"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia de clasificación de un evento de red",
+    "key": "f23"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia de telemetría IoT con validación criptográfica",
+    "key": "f24"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia de publicación normalizada de un evento",
+    "key": "f25"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.6. Diagramas de Estado",
+    "key": "h108"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Máquina de estados del análisis de correo",
+    "key": "f26"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Máquina de estados de persistencia y borrado de una alerta",
+    "key": "f27"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.7. Diagrama de Paquetes",
+    "key": "h111"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Diagrama de paquetes por capas y dependencias permitidas",
+    "key": "f28"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Paquetes del repositorio y responsabilidad arquitectónica",
+    "key": "t37"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.8. Mapa Navegacional",
+    "key": "h114"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Mapa navegacional de SIC-ML Web",
+    "key": "f29"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Rutas de presentación y contenido",
+    "key": "t38"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.4. Arquitectura de Software",
+    "key": "h117"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.1. Decisiones Arquitectónicas",
+    "key": "h118"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Registro de decisiones de arquitectura (ADR resumido)",
+    "key": "t39"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.2. Arquitectura por Capas",
+    "key": "h120"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Arquitectura lógica por capas del sistema",
+    "key": "f30"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Responsabilidades y reglas de cada capa",
+    "key": "t40"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.3. Arquitectura Hexagonal",
+    "key": "h123"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Arquitectura hexagonal del núcleo, puertos y adaptadores",
+    "key": "f31"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Contratos de puertos y adaptadores reemplazables",
+    "key": "f32"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Puertos del diseño objetivo y adaptadores",
+    "key": "t41"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.4. Integración de Capas y Hexagonal",
+    "key": "h127"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Brecha entre implementación actual y arquitectura objetivo",
+    "key": "t42"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.5. Arquitectura de Despliegue",
+    "key": "h129"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Diagrama de despliegue del laboratorio",
+    "key": "f33"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Recursos de despliegue y configuración",
+    "key": "t43"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.6. Arquitectura de Datos",
+    "key": "h132"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Modelo entidad–relación simplificado de PostgreSQL",
+    "key": "f34"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Diccionario de entidades principales",
+    "key": "t44"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.7. Contratos de API",
+    "key": "h135"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Endpoints principales y responsabilidades",
+    "key": "t45"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.8. Contrato de Evento Normalizado",
+    "key": "h137"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Flujo de normalización y persistencia de eventos",
+    "key": "f35"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Campos del evento `sicml.event.v1`",
+    "key": "t46"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.4.9. Arquitectura de Machine Learning y Seguridad IoT",
+    "key": "h140"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Pipeline reproducible de Machine Learning para IDS",
+    "key": "f36"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Pipeline de análisis anti-phishing de correo",
+    "key": "f37"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Sobre criptográfico de la telemetría IoT",
+    "key": "f38"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.5. Implementación del Prototipo",
+    "key": "h144"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Tecnologías utilizadas y justificación",
+    "key": "t47"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.5.1. Reglas de Puntuación de URL y Correo",
+    "key": "h146"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Composición del score global de correo",
+    "key": "t48"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.5.2. Manejo de Errores y Degradación",
+    "key": "h148"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.6. Diseño de Seguridad",
+    "key": "h149"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Controles de seguridad por capa",
+    "key": "t49"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Análisis de amenazas STRIDE y tratamiento",
+    "key": "t50"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.7. Recursos y Estimación Económica",
+    "key": "h152"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Estimación referencial de recursos",
+    "key": "t51"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.8. Verificación, Validación y Resultados",
+    "key": "h154"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Pirámide de pruebas del prototipo",
+    "key": "f39"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Atributos de calidad y evidencia de evaluación",
+    "key": "t52"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.8.1. Resultados del Modelo IDS",
+    "key": "h157"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Métricas IDS en test interno y prueba oficial KDDTest+",
+    "key": "t53"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Comparación de F1 IDS entre test interno y KDDTest+ oficial",
+    "key": "f40"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Matrices de confusión de los modelos IDS en KDDTest+",
+    "key": "f41"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.8.2. Resultados del Clasificador Anti-Phishing",
+    "key": "h161"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Matriz de confusión del dataset sintético anti-phishing",
+    "key": "f42"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.8.3. Resultados del Benchmark IoT",
+    "key": "h163"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Sobrecoste de protección medido en el simulador IoT",
+    "key": "t54"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Sobrecoste de tamaño medido en el simulador IoT",
+    "key": "f43"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.8.4. Pruebas Automatizadas y Análisis Estático",
+    "key": "h166"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evidencia de ejecución de pruebas",
+    "key": "t55"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.8.5. Pruebas con Correos de Ejemplo",
+    "key": "h168"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Resultados del análisis de correos de muestra",
+    "key": "t56"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.8.6. Casos de Prueba de Caja Negra",
+    "key": "h170"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Casos de prueba funcionales y su condición",
+    "key": "t57"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.9. Trazabilidad del Diseño",
+    "key": "h172"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Trazabilidad entre objetivos, requisitos, arquitectura y validación",
+    "key": "t58"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Limitaciones y trabajo pendiente",
+    "key": "t59"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Conclusiones",
+    "key": "h175"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Conclusiones vinculadas a los objetivos específicos",
+    "key": "t60"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Recomendaciones",
+    "key": "h177"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Bibliografía",
+    "key": "h178"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Anexos",
+    "key": "h179"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "Anexo A. Ejemplo de Uso del Endpoint de Correo",
+    "key": "h180"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Estructura resumida de la respuesta `/analyze-email`",
+    "key": "t61"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "Anexo B. Ejemplo de Evento Normalizado",
+    "key": "h182"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "Anexo C. Reproducibilidad Técnica",
+    "key": "h183"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Comandos de reproducción por módulo",
+    "key": "t62"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "Anexo D. Evidencias del Repositorio",
+    "key": "h185"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Ubicación de las evidencias citadas",
+    "key": "t63"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "Anexo E. Glosario",
+    "key": "h187"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Glosario técnico del proyecto",
+    "key": "t64"
+  }
+]

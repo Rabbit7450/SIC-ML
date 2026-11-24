@@ -1,0 +1,17 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Flujo de normalización y persistencia de eventos"; rankdir=LR;
+      ids [label="IDS\nclassify"]; iot [label="IoT\nsensor/validación"]; ph [label="Phishing\nemail_analysis"]; web [label="Web\nmisconfig"];
+      schema [shape=hexagon, fillcolor="#FFF3D6", label="sicml.event.v1\nJSON Schema"];
+      es [shape=cylinder, label="Elasticsearch\nsicml-events"];
+      pg [shape=cylinder, label="PostgreSQL\nalerts / scans"];
+      dash [fillcolor="#DCEEF5", label="Dashboard\nalertas e informes"];
+      ids -> schema; iot -> schema; ph -> schema; web -> schema; schema -> es; schema -> pg; es -> dash; pg -> dash;
+    
+    }

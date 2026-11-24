@@ -1,0 +1,44 @@
+digraph G {
+      graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65",
+             fontname="DejaVu Sans", label="Modelo lógico de datos y cardinalidades", labelloc="t", fontsize="22"];
+      node [fontname="DejaVu Sans", fontsize="12", color="#17324D", fontcolor="#17324D",
+            style="filled", fillcolor="#EAF1F5", penwidth="1.4", margin="0.14,0.09"];
+      edge [fontname="DejaVu Sans", fontsize="10", color="#2E6F9E", fontcolor="#17324D", penwidth="1.25"];
+      
+      roles [label="{roles|PK id_rol
+nombre UNIQUE
+permisos JSONB}", shape="record", fillcolor="white"];
+      users [label="{usuarios|PK id_usuario
+FK id_rol
+correo UNIQUE
+password_hash
+is_active
+deleted_at}", shape="record", fillcolor="white"];
+      events [label="{eventos_red|PK id_evento
+timestamp
+src_ip
+features JSONB
+class
+score}", shape="record", fillcolor="white"];
+      alerts [label="{alertas|PK id_alerta
+FK id_evento
+FK asignado_a
+severidad
+estado
+deleted_at}", shape="record", fillcolor="white"];
+      reports [label="{reportes|PK id_reporte
+FK generado_por
+periodo
+formato
+uri}", shape="record", fillcolor="white"];
+      audit [label="{auditoria|PK id_auditoria
+FK id_usuario
+entidad
+accion
+fecha
+detalle JSONB}", shape="record", fillcolor="white"];
+      roles -> users [label="1 : N", arrowhead="none"]; events -> alerts [label="1 : 0..1", arrowhead="none"];
+      users -> alerts [label="1 : N", arrowhead="none"]; users -> reports [label="1 : N", arrowhead="none"];
+      users -> audit [label="1 : N", arrowhead="none"];
+    
+    }

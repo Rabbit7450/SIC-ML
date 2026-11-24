@@ -1,0 +1,18 @@
+digraph G {
+      graph [bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.55",
+             fontname="DejaVu Sans", fontsize=12, labelloc="t", splines=ortho];
+      node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled",
+            fillcolor="#F3F5F7", color="#17324D", penwidth=1.2,
+            margin="0.12,0.08"];
+      edge [fontname="DejaVu Sans", fontsize=9, color="#5C6670", arrowsize=0.75];
+      
+      label="Máquina de estados: análisis de correo"; rankdir=LR;
+      node [shape=box]; start [shape=point, width=.15]; end [shape=doublecircle, width=.18, label=""];
+      rec [label="Recibido"]; val [label="Validado\ntamaño/tipo/cabeceras"]; proc [label="En análisis"];
+      done [fillcolor="#DDF0E9", label="Completado"]; clean [label="clean\nsin evento"];
+      risky [fillcolor="#FFF3D6", label="suspicious / phish"]; pub [label="Evento publicado\no degradado informado"];
+      err [fillcolor="#F9E3E3", label="Rechazado\n400/413/415/422/504"];
+      start -> rec -> val -> proc -> done; rec -> err [label="inválido"]; val -> err [label="inválido"];
+      proc -> err [label="timeout/error"]; done -> clean; done -> risky; risky -> pub -> end; clean -> end; err -> end;
+    
+    }
