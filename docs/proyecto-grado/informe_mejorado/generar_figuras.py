@@ -161,7 +161,7 @@ def main() -> None:
       user -> alert [label="gestiona", arrowhead="none"];
       user -> report [label="genera", arrowhead="none"];
       alert -> report [label="se agrupa en", arrowhead="none"];
-    ''', "LR")
+    ''')
     use_case("fig07_cu_autenticar", "Caso de uso: autenticar usuario", "Usuario", ["Iniciar sesión", "Cerrar sesión", "Recuperar acceso"], "Servicio de autenticación")
     use_case("fig08_cu_usuarios", "Caso de uso: gestionar usuarios y roles", "Administrador", ["Registrar usuario", "Asignar rol", "Desactivar usuario", "Consultar auditoría"], "PostgreSQL")
     use_case("fig09_cu_ingesta", "Caso de uso: ingerir y normalizar eventos", "Suricata", ["Validar EVE JSON", "Normalizar evento", "Registrar evento"], "Elasticsearch")
@@ -202,7 +202,7 @@ def main() -> None:
       new -> deleted [label="autorización"];
       review -> deleted [label="autorización"];
       resolved -> deleted [label="retención cumplida"];
-    ''', "LR")
+    ''')
     canvas("fig17_clases", "Diagrama de clases del dominio", f'''
       Usuario [label="{{Usuario|+id: UUID\n+nombre: str\n+correo: str\n+activo: bool|+asignarRol()\n+desactivar()}}", shape="record", fillcolor="white"];
       Rol [label="{{Rol|+id: UUID\n+nombre: str\n+permisos: JSON|+autoriza()}}", shape="record", fillcolor="white"];
@@ -213,7 +213,7 @@ def main() -> None:
       Rol -> Usuario [label="1..*"]; Evento -> Alerta [label="0..1"];
       Usuario -> Alerta [label="gestiona"]; Usuario -> Reporte [label="genera"];
       Usuario -> Auditoria [label="registra"];
-    ''', "LR")
+    ''')
     canvas("fig18_alto_nivel", "Arquitectura de alto nivel", f'''
       actors [label="Actores\nAdministrador · Analista", shape="rect", fillcolor="{ORANGE}"];
       web [label="Aplicación web\nPresentación + API", shape="rect"];
@@ -222,7 +222,7 @@ def main() -> None:
       data [label="Adaptadores de datos\nPostgreSQL + Elasticsearch", shape="component"];
       suricata [label="Suricata", shape="component"];
       actors -> web -> domain; suricata -> ids -> domain; domain -> data;
-    ''', "LR")
+    ''')
     canvas("fig19_bajo_nivel", "Componentes de bajo nivel", f'''
       routes [label="Rutas API\n/auth /users /alerts /reports", shape="rect"];
       controllers [label="Controladores\nValidación de entrada", shape="rect"];
@@ -242,7 +242,7 @@ def main() -> None:
       roles -> users [label="1 : N", arrowhead="none"]; events -> alerts [label="1 : 0..1", arrowhead="none"];
       users -> alerts [label="1 : N", arrowhead="none"]; users -> reports [label="1 : N", arrowhead="none"];
       users -> audit [label="1 : N", arrowhead="none"];
-    ''', "LR")
+    ''')
     canvas("fig21_modelo_fisico", "Modelo físico: índices, restricciones y retención", f'''
       pg [label="PostgreSQL", shape="cylinder", fillcolor="{GREEN}"];
       constraints [label="Restricciones\nPK/FK · UNIQUE(correo)\nCHECK severidad/estado", shape="note"];
@@ -261,7 +261,7 @@ def main() -> None:
       select [label="Selección documentada\nMejor F1 de ataque y latencia", shape="rect", fillcolor="{GREEN}"];
       inference [label="Inferencia en línea\nEvento → clase → alerta", shape="rect"];
       data -> clean -> split -> prep -> models -> metrics -> select -> inference;
-    ''', "LR")
+    ''')
     print(f"Se generaron {len(list(OUT.glob('fig*.png')))} figuras en {OUT}")
 
 

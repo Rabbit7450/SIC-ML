@@ -1,0 +1,15 @@
+{
+  "docx": "/home/adalit/Descargas/SIC-ML-main/docs/proyecto-grado/iso25010/SIC-ML_Aplicacion_ISO_IEC_25010.docx",
+  "pdf": "/home/adalit/Descargas/SIC-ML-main/docs/proyecto-grado/iso25010/SIC-ML_Aplicacion_ISO_IEC_25010.pdf",
+  "pdf_pages": 36,
+  "docx_tables": 34,
+  "source_tables": 32,
+  "headings": 56,
+  "index_entries": 88,
+  "index_lines_without_page": [],
+  "required_missing": [],
+  "forbidden_found": [],
+  "numbered_entries": 88,
+  "source_sha256": "7c1f577d1553634fffc24a5dc59fb7098bddf0c06997c2e21aef912b2d7ba1a3",
+  "passed": true
+}

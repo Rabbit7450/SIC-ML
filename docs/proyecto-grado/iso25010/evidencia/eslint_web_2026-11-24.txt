@@ -1,0 +1,2 @@
+app/(dashboard)/dashboard/page.tsx:23:16 warning: auditLogsTable is defined but never used (@typescript-eslint/no-unused-vars)
+Resultado: 0 errores, 1 advertencia.

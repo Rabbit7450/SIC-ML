@@ -1,0 +1,2 @@
+convert /home/adalit/Descargas/SIC-ML-main/docs/proyecto-grado/iso25010/SIC-ML_Aplicacion_ISO_IEC_25010.docx as a Writer document -> /home/adalit/Descargas/SIC-ML-main/docs/proyecto-grado/iso25010/SIC-ML_Aplicacion_ISO_IEC_25010.pdf using filter : writer_pdf_Export
+Overwriting: /home/adalit/Descargas/SIC-ML-main/docs/proyecto-grado/iso25010/SIC-ML_Aplicacion_ISO_IEC_25010.pdf

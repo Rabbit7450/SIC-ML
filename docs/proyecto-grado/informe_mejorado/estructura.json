@@ -1,0 +1,758 @@
+[
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 1",
+    "key": "h0"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "1. Introducción",
+    "key": "h1"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Arquitectura general del compromiso mínimo",
+    "key": "f1"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.1. Presentación del problema de investigación",
+    "key": "h3"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.2. Antecedentes",
+    "key": "h4"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.2.1. Antecedentes de la institución",
+    "key": "h5"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.2.2. Antecedentes del problema de investigación",
+    "key": "h6"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.2.3. Antecedentes del proyecto de investigación",
+    "key": "h7"
+  },
+  {
+    "kind": "heading",
+    "level": 5,
+    "title": "1.2.3.1. Antecedentes regionales de América Latina",
+    "key": "h8"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Antecedentes regionales de América Latina",
+    "key": "t1"
+  },
+  {
+    "kind": "heading",
+    "level": 5,
+    "title": "1.2.3.2. Antecedentes internacionales",
+    "key": "h10"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Antecedentes internacionales",
+    "key": "t2"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.3. Argumentación de la importancia del objeto de estudio",
+    "key": "h12"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.4. Novedad científica",
+    "key": "h13"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "1.5. Marco teórico",
+    "key": "h14"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.1. Sistemas de detección de intrusiones",
+    "key": "h15"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.2. Aprendizaje automático y métricas de evaluación",
+    "key": "h16"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.3. Datasets y reproducibilidad",
+    "key": "h17"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.4. Arquitectura de software",
+    "key": "h18"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Paquetes generales por capas",
+    "key": "f2"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Paquetes del módulo IDS con Machine Learning",
+    "key": "f3"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Paquetes del módulo administrativo",
+    "key": "f4"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.5. Administración, control de acceso y auditoría",
+    "key": "h22"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.6. Scrum como marco de desarrollo",
+    "key": "h23"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.7. Calidad y pruebas con ISO/IEC 25010",
+    "key": "h24"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.8. Estimación de costos y evaluación financiera",
+    "key": "h25"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "title": "1.5.9. Herramientas y tecnologías de soporte",
+    "key": "h26"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 2. Justificación del proyecto",
+    "key": "h27"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.1. Justificación académica",
+    "key": "h28"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.2. Justificación técnica",
+    "key": "h29"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.3. Justificación económica",
+    "key": "h30"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.4. Justificación práctica y social",
+    "key": "h31"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.5. Justificación legal y ética",
+    "key": "h32"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 3. Diseño teórico de la investigación",
+    "key": "h33"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.1. Problemática",
+    "key": "h34"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.1.1. Nivel macro: contexto mundial",
+    "key": "h35"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.1.2. Nivel meso: contexto boliviano",
+    "key": "h36"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.1.3. Nivel micro: caso académico DESMART LTDA.",
+    "key": "h37"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.2. Formulación del problema",
+    "key": "h38"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.3. Objetivos",
+    "key": "h39"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.3.1. Objetivo general",
+    "key": "h40"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.3.2. Objetivos específicos",
+    "key": "h41"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.4. Delimitaciones",
+    "key": "h42"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.4.1. Delimitación de contenido",
+    "key": "h43"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.4.2. Delimitación temporal",
+    "key": "h44"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "3.4.3. Delimitación espacial",
+    "key": "h45"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.5. Alcance y limitaciones",
+    "key": "h46"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Alcance incluido y exclusiones del compromiso mínimo",
+    "key": "t3"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.6. Operacionalización de variables",
+    "key": "h48"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Operacionalización de variables e indicadores",
+    "key": "t4"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.7. Matriz de consistencia",
+    "key": "h50"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Matriz de consistencia entre objetivos y evidencias",
+    "key": "t5"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 4. Diseño metodológico",
+    "key": "h52"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.1. Enfoque, tipo y diseño de investigación",
+    "key": "h53"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.2. Población, muestra y unidades de análisis",
+    "key": "h54"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.3. Técnicas e instrumentos de recolección",
+    "key": "h55"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Técnicas, instrumentos y productos esperados",
+    "key": "t6"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.4. Procedimiento y análisis de datos",
+    "key": "h57"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.5. Desarrollo iterativo con Scrum",
+    "key": "h58"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Ciclo iterativo de Scrum adaptado",
+    "key": "f5"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Plan de sprints e incrementos del compromiso mínimo",
+    "key": "t7"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.6. Plan de pruebas basado en ISO/IEC 25010",
+    "key": "h61"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Características de calidad, pruebas y criterios de aceptación",
+    "key": "t8"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.7. Estimación de esfuerzo, costos y escenario financiero",
+    "key": "h63"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "4.7.1. Estimación COCOMO II",
+    "key": "h64"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Presupuesto económico preliminar del escenario académico",
+    "key": "t9"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "4.7.2. Escenario VAN y TIR",
+    "key": "h66"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Sensibilidad del VAN a tres flujos netos anuales",
+    "key": "t10"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.8. Riesgos y estrategias de respuesta",
+    "key": "h68"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Registro de riesgos del proyecto",
+    "key": "t11"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Capítulo 5. Desarrollo del proyecto",
+    "key": "h70"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.1. Análisis de requisitos",
+    "key": "h71"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.1.1. Actores y permisos",
+    "key": "h72"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Actores y responsabilidades",
+    "key": "t12"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.1.2. Requerimientos funcionales",
+    "key": "h74"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Requerimientos funcionales del compromiso mínimo",
+    "key": "t13"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.1.3. Requerimientos no funcionales",
+    "key": "h76"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Requerimientos no funcionales y verificación",
+    "key": "t14"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.2. Modelo conceptual de la solución",
+    "key": "h78"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Modelo conceptual de datos",
+    "key": "f6"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.3. Diagramas y especificaciones de casos de uso",
+    "key": "h80"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.1. CU-01 Autenticar usuario",
+    "key": "h81"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Caso de uso: autenticar usuario",
+    "key": "f7"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "CU-01 Autenticar usuario",
+    "key": "t15"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.2. CU-02 Gestionar usuarios y roles",
+    "key": "h84"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Caso de uso: gestionar usuarios y roles",
+    "key": "f8"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "CU-02 Gestionar usuarios y roles",
+    "key": "t16"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.3. CU-03 Ingerir y normalizar eventos",
+    "key": "h87"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Caso de uso: ingerir y normalizar eventos",
+    "key": "f9"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "CU-03 Ingerir y normalizar eventos",
+    "key": "t17"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.4. CU-04 Detectar y clasificar anomalías",
+    "key": "h90"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Caso de uso: detectar y clasificar anomalías",
+    "key": "f10"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "CU-04 Detectar y clasificar anomalías",
+    "key": "t18"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.5. CU-05 Gestionar alertas",
+    "key": "h93"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Caso de uso: gestionar alertas",
+    "key": "f11"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "CU-05 Gestionar alertas",
+    "key": "t19"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "5.3.6. CU-06 Generar reportes",
+    "key": "h96"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Caso de uso: generar reportes",
+    "key": "f12"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "CU-06 Generar reportes",
+    "key": "t20"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.4. Diagramas de secuencia",
+    "key": "h99"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia: inicio de sesión y autorización",
+    "key": "f13"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia: inferencia IDS y generación de alerta",
+    "key": "f14"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Secuencia: gestión y baja lógica de alerta",
+    "key": "f15"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.5. Diagrama de estado de una alerta",
+    "key": "h103"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Estado: ciclo de vida de una alerta",
+    "key": "f16"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.6. Diagrama de clases del dominio",
+    "key": "h105"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Diagrama de clases del dominio",
+    "key": "f17"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.7. Diagramas de arquitectura de alto y bajo nivel",
+    "key": "h107"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Arquitectura de alto nivel",
+    "key": "f18"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Componentes de bajo nivel",
+    "key": "f19"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.8. Modelos lógico y físico de datos",
+    "key": "h110"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Modelo lógico de datos y cardinalidades",
+    "key": "f20"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Modelo físico: índices, restricciones y retención",
+    "key": "f21"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.9. Pipeline de Machine Learning",
+    "key": "h113"
+  },
+  {
+    "kind": "figure",
+    "level": 1,
+    "title": "Pipeline de entrenamiento, evaluación e inferencia",
+    "key": "f22"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.10. Trazabilidad de requisitos y pruebas",
+    "key": "h115"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Trazabilidad preliminar entre objetivos, requisitos y pruebas",
+    "key": "t21"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.11. Entregables",
+    "key": "h117"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Conclusiones preliminares",
+    "key": "h118"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Recomendaciones",
+    "key": "h119"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Bibliografía",
+    "key": "h120"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Anexos",
+    "key": "h121"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "Anexo A. Guía de entrevista semiestructurada al encargado de TI",
+    "key": "h122"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "Anexo B. Cuestionario para el personal seleccionado",
+    "key": "h123"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "Anexo C. Protocolo resumido de experimentos y pruebas",
+    "key": "h124"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Casos de evaluación predefinidos",
+    "key": "t22"
+  }
+]

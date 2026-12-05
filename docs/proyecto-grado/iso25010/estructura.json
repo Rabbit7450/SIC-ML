@@ -1,0 +1,530 @@
+[
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "1. Introducción",
+    "key": "h0"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "1.1. Propósito del documento",
+    "key": "h1"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "1.2. Objeto de evaluación y delimitación",
+    "key": "h2"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Delimitación del objeto de evaluación",
+    "key": "t1"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "1.3. Fuentes documentales y técnicas",
+    "key": "h4"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Fuentes utilizadas y finalidad dentro de la evaluación",
+    "key": "t2"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "2. Marco conceptual",
+    "key": "h6"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.1. Calidad del producto software",
+    "key": "h7"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.2. Características del modelo ISO/IEC 25010:2023",
+    "key": "h8"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Características y subcaracterísticas del modelo de calidad de producto",
+    "key": "t3"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.3. Correspondencia con la plantilla base",
+    "key": "h10"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Actualización conceptual de la plantilla al modelo 2023",
+    "key": "t4"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "2.4. Puntos de Función como medida complementaria",
+    "key": "h12"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "3. Método de evaluación",
+    "key": "h13"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.1. Enfoque y unidades de análisis",
+    "key": "h14"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.2. Escala de evidencia",
+    "key": "h15"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Escala utilizada para calificar el estado de cada verificación",
+    "key": "t5"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.3. Criterios de aceptación previos",
+    "key": "h17"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Criterios operativos derivados de los requisitos y del plan de pruebas",
+    "key": "t6"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.4. Procedimiento de aplicación",
+    "key": "h19"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.5. Reproducibilidad y protección de datos",
+    "key": "h20"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "3.6. Limitaciones metodológicas",
+    "key": "h21"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "4. Aplicación de las planillas de Puntos de Función",
+    "key": "h22"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.1. Convención de conteo",
+    "key": "h23"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.2. Dominios de información — planilla base 25",
+    "key": "h24"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Dominios de información de Punto de Función — planilla base 25",
+    "key": "t7"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.3. Inventario funcional contado",
+    "key": "h26"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Inventario de procesos y datos considerados en el conteo",
+    "key": "t8"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "4.3.1. Justificación de entradas externas",
+    "key": "h28"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "4.3.2. Justificación de salidas y consultas",
+    "key": "h29"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "title": "4.3.3. Justificación de datos e interfaces",
+    "key": "h30"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.4. Entradas para el cálculo — planilla base 26",
+    "key": "h31"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Entradas para el cálculo de funcionalidad — planilla base 26",
+    "key": "t9"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.5. Cuenta total sin ajustar — planilla base 27",
+    "key": "h33"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Cálculo de puntos de cuenta total — planilla base 27",
+    "key": "t10"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.6. Ajuste de complejidad — planilla base 28",
+    "key": "h35"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Cálculo de ajustes de complejidad del Punto de Función — planilla base 28",
+    "key": "t11"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.7. Fórmulas y resultados",
+    "key": "h37"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Comparación de resultados obtenidos con ambas convenciones",
+    "key": "t12"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "4.8. Escala heredada — planilla base 29",
+    "key": "h39"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Escala de Punto de Función incluida en la plantilla base 29",
+    "key": "t13"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "5. Evaluación según ISO/IEC 25010:2023",
+    "key": "h41"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.1. Idoneidad funcional",
+    "key": "h42"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de idoneidad funcional",
+    "key": "t14"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.2. Eficiencia de desempeño",
+    "key": "h44"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de eficiencia de desempeño",
+    "key": "t15"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.3. Compatibilidad",
+    "key": "h46"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de compatibilidad",
+    "key": "t16"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.4. Capacidad de interacción",
+    "key": "h48"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de capacidad de interacción",
+    "key": "t17"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.5. Fiabilidad",
+    "key": "h50"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de fiabilidad",
+    "key": "t18"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.6. Seguridad",
+    "key": "h52"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de seguridad",
+    "key": "t19"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.7. Mantenibilidad",
+    "key": "h54"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de mantenibilidad",
+    "key": "t20"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.8. Flexibilidad",
+    "key": "h56"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de flexibilidad",
+    "key": "t21"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "5.9. Protección (*safety*)",
+    "key": "h58"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evaluación de protección",
+    "key": "t22"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "6. Resultados consolidados",
+    "key": "h60"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "6.1. Desempeño predictivo en la prueba oficial NSL-KDD",
+    "key": "h61"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Resultados de clasificación sobre KDDTest+ oficial",
+    "key": "t23"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "6.2. Ejecuciones técnicas realizadas el 24/11/2026",
+    "key": "h63"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Registro de verificaciones técnicas y su alcance",
+    "key": "t24"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "6.3. Síntesis por característica",
+    "key": "h65"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Situación de las nueve características al cierre de la evaluación",
+    "key": "t25"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "7. Brechas y plan de mejora",
+    "key": "h67"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "7.1. Registro priorizado",
+    "key": "h68"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Brechas, acciones y criterios de cierre",
+    "key": "t26"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "7.2. Secuencia recomendada",
+    "key": "h70"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "8. Conclusiones y recomendaciones",
+    "key": "h71"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "8.1. Conclusiones",
+    "key": "h72"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "8.2. Condiciones para una futura aceptación académica",
+    "key": "h73"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "8.3. Recomendación final",
+    "key": "h74"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Anexo A. Trazabilidad de la planilla de caja negra",
+    "key": "h75"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "A.1. Casos CP-CU01 a CP-CU05",
+    "key": "h76"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Trazabilidad de pruebas CP-CU01-001 a CP-CU05-003",
+    "key": "t27"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "title": "A.2. Casos CP-CU06 a CP-CU10",
+    "key": "h78"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Trazabilidad de pruebas CP-CU06-001 a CP-CU10-002",
+    "key": "t28"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Anexo B. Protocolo de evaluación complementario",
+    "key": "h80"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Casos predefinidos del informe y estado consolidado",
+    "key": "t29"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Anexo C. Inventario y custodia de evidencias",
+    "key": "h82"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Evidencias principales, huellas y finalidad",
+    "key": "t30"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Ubicación de comprobaciones y archivos técnicos",
+    "key": "t31"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Anexo D. Glosario y fórmulas",
+    "key": "h85"
+  },
+  {
+    "kind": "table",
+    "level": 1,
+    "title": "Términos empleados en la evaluación",
+    "key": "t32"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "title": "Referencias",
+    "key": "h87"
+  }
+]

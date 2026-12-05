@@ -1,0 +1,57 @@
+{
+  "fecha_evaluacion": "2026-11-24",
+  "base_git": "849d50e78f5319ca915d1de70d4b965212fd4c7c",
+  "casos_caja_negra": 29,
+  "estados_caja_negra": {
+    "PENDIENTE": 29
+  },
+  "puntos_funcion": {
+    "ct": 233,
+    "suma_fi": 55,
+    "plantilla_085": 326.2,
+    "tradicional_065": 279.6,
+    "indice_plantilla_pct": 90.32258064516128
+  },
+  "verificaciones": {
+    "pytest_phishing": "29 passed, 1 warning",
+    "eslint_web": "0 errores, 1 advertencia",
+    "build_web": "exitoso; 27/27 páginas procesadas"
+  },
+  "fuentes": [
+    {
+      "etiqueta": "Plantilla base",
+      "archivo": "APLICACIÓN DE LA 25010.docx",
+      "ruta": "/home/adalit/Descargas/APLICACIÓN DE LA 25010.docx",
+      "bytes": 26626,
+      "sha256": "0a4f239ab93e5d02e96c10469b779726705d6b7a0ff7d7ed895e409e8d8b602f"
+    },
+    {
+      "etiqueta": "Planilla de 29 pruebas",
+      "archivo": "Pruebas_Caja_Negra_SIC-ML_Casos_de_Uso.xlsx",
+      "ruta": "/home/adalit/Descargas/Pruebas_Caja_Negra_SIC-ML_Casos_de_Uso.xlsx",
+      "bytes": 12384,
+      "sha256": "dc56e4b389ebf3c006375b023543056b2893f544db875e49eb885efb56b11887"
+    },
+    {
+      "etiqueta": "Bitácora de auditoría",
+      "archivo": "auditoria-sicml-2026-11-18.xlsx",
+      "ruta": "/home/adalit/Descargas/auditoria-sicml-2026-11-18.xlsx",
+      "bytes": 39758,
+      "sha256": "8054c95a4e65d64262e6927535213787c2d3cc9e3d47f7e70bf01dc5769ad1d8"
+    },
+    {
+      "etiqueta": "Métricas oficiales NSL-KDD",
+      "archivo": "metrics.json",
+      "ruta": "/home/adalit/Descargas/SIC-ML-main/docs/evidencia/nsl-kdd-red-neuronal/metrics.json",
+      "bytes": 2543,
+      "sha256": "61d6207b03468c28000ff35d9600254d648f4e4785458e302c5fffc8736444d4"
+    },
+    {
+      "etiqueta": "Métricas internas históricas",
+      "archivo": "metrics.json",
+      "ruta": "/home/adalit/Descargas/SIC-ML-main/docs/evidencia/nsl-kdd-entrenamiento/metrics.json",
+      "bytes": 1723,
+      "sha256": "c9d246b29f476caa7d78dfc5d91da1df151b52f3ec60085239cfa5cf516c109d"
+    }
+  ]
+}

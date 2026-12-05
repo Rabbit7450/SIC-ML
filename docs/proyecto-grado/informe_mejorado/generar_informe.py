@@ -113,6 +113,46 @@ def add_figure(doc: Document, block: dict) -> None:
     source.add_run("Fuente: elaboración propia.")
 
 
+def render(blocks: list[dict], entries: list[base.Entry], pages: dict[str, int], output: Path) -> None:
+    """Replica el render base y evita páginas vacías antes de capítulos."""
+    doc = base.setup_document()
+    add_cover(doc)
+    base.add_indexes(doc, entries, pages)
+    base.add_main_section(doc)
+    first_heading = True
+    for block in blocks:
+        kind = block["type"]
+        if kind == "heading":
+            level = block["level"]
+            p = doc.add_paragraph(block["text"], style=f"Heading {level}")
+            if level == 1 and not first_heading:
+                p.paragraph_format.page_break_before = True
+            p.paragraph_format.first_line_indent = Cm(0)
+            first_heading = False
+        elif kind == "paragraph":
+            base.add_rich(doc.add_paragraph(), block["text"])
+        elif kind == "note":
+            base.add_rich(doc.add_paragraph(style="NoteCustom"), block["text"])
+        elif kind == "bullets":
+            for item in block["items"]:
+                p = doc.add_paragraph(style="List Bullet")
+                p.paragraph_format.left_indent = Cm(.8)
+                p.paragraph_format.first_line_indent = Cm(-.4)
+                p.paragraph_format.space_after = Pt(3)
+                base.add_rich(p, item)
+        elif kind == "code":
+            p = doc.add_paragraph(style="CodeCustom")
+            p.add_run(block["text"])
+            base.shade_paragraph(p)
+        elif kind == "table":
+            base.add_table(doc, block)
+        elif kind == "figure":
+            add_figure(doc, block)
+        elif kind == "break":
+            doc.add_page_break()
+    doc.save(output)
+
+
 def main() -> None:
     pages_path = Path(sys.argv[1]) if len(sys.argv) > 1 else BASE / "paginas.json"
     output = Path(sys.argv[2]) if len(sys.argv) > 2 else BASE / "SIC-ML_Informe_Mejorado_Adalit_Ticona.docx"
@@ -120,7 +160,7 @@ def main() -> None:
     base.add_cover = add_cover
     base.add_figure = add_figure
     blocks, entries = base.parse_source()
-    base.render(blocks, entries, pages, output)
+    render(blocks, entries, pages, output)
     (BASE / "estructura.json").write_text(
         json.dumps([entry.__dict__ for entry in entries], ensure_ascii=False, indent=2),
         encoding="utf-8",
