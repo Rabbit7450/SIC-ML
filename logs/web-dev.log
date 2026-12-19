@@ -1,0 +1,105 @@
+npm notice run sic-ml-web@0.1.0 dev
+npm notice run next dev --turbopack
+   ▲ Next.js 15.5.28 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://172.17.0.1:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ○ Compiling middleware ...
+ ✓ Compiled middleware in 1726ms
+ ✓ Ready in 9.6s
+ ○ Compiling / ...
+ ✓ Compiled / in 22.7s
+ GET / 200 in 24609ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 4s
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 4853ms
+ GET / 200 in 393ms
+ ○ Compiling /login ...
+ ✓ Compiled /login in 1283ms
+ GET /login 200 in 1479ms
+ ○ Compiling /api/auth/login ...
+ ✓ Compiled /api/auth/login in 1365ms
+ POST /api/auth/login 200 in 2155ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 10s
+ GET /dashboard 200 in 11537ms
+ GET /dashboard 200 in 1125ms
+ ✓ Compiled /api/auth/logout in 242ms
+ POST /api/auth/logout 200 in 529ms
+ GET /login 200 in 125ms
+ GET /login 200 in 145ms
+ GET / 200 in 160ms
+ GET / 200 in 1122ms
+ GET /login 200 in 830ms
+ ○ Compiling /api/db/health ...
+ ✓ Compiled /api/db/health in 1445ms
+ GET /api/db/health 200 in 1857ms
+ POST /api/auth/login 200 in 543ms
+ GET /dashboard 200 in 1888ms
+ ○ Compiling /alerts ...
+ ✓ Compiled /alerts in 5.4s
+ GET /alerts 200 in 6136ms
+ ○ Compiling /devices ...
+ GET /api/models/health 200 in 2107ms
+ GET /devices 200 in 4858ms
+ POST /api/phishing 200 in 6194ms
+ ✓ Compiled /devices in 9.3s
+ GET /phishing 200 in 5611ms
+ ○ Compiling /models ...
+ ✓ Compiled /models in 2.6s
+ GET /models 200 in 3469ms
+ ○ Compiling /reports ...
+ ✓ Compiled /reports in 5.6s
+ GET /reports 200 in 6081ms
+ ○ Compiling /audit ...
+ ✓ Compiled /audit in 1650ms
+ GET /audit 200 in 2315ms
+ ○ Compiling /equipo ...
+ ✓ Compiled /equipo in 6.7s
+ GET /equipo 200 in 7312ms
+ ○ Compiling /settings ...
+ ✓ Compiled /settings in 1664ms
+ GET /settings 200 in 2158ms
+ GET /alerts 200 in 1091ms
+ GET /devices 200 in 612ms
+ GET /phishing 200 in 777ms
+ GET /models 200 in 823ms
+ GET /reports 200 in 766ms
+ GET /audit 200 in 585ms
+ GET /equipo 200 in 462ms
+ GET /settings 200 in 546ms
+ ○ Compiling /api/scans ...
+ ✓ Compiled /api/scans in 1271ms
+ GET /api/scans?limit=3 405 in 1784ms
+ ○ Compiling /api/devices ...
+ ✓ Compiled /api/devices in 887ms
+ GET /api/devices 405 in 1351ms
+ ○ Compiling /api/reports ...
+ ✓ Compiled /api/reports in 618ms
+ GET /api/reports 405 in 1177ms
+ GET /api/scans?limit=3 405 in 609ms
+ GET /api/devices 405 in 610ms
+ GET /api/reports 405 in 558ms
+ ○ Compiling /_not-found/page ...
+ ✓ Compiled /_not-found/page in 2.3s
+ GET /api/models 404 in 2873ms
+ POST /api/phishing 200 in 8944ms
+ POST /api/phishing 200 in 1303ms
+ POST /api/auth/login 401 in 3101ms
+ POST /api/auth/login 200 in 968ms
+ POST /api/auth/login 200 in 2044ms
+ GET /login 200 in 1883ms
+ POST /api/phishing 200 in 2355ms
+ POST /api/phishing 200 in 383ms
+ GET /login 200 in 361ms
+ POST /api/auth/login 200 in 616ms
+ GET /dashboard 200 in 1265ms
+ GET /dashboard 200 in 242ms
+ GET /devices 200 in 265ms
+ GET /phishing 200 in 223ms
+ ○ Compiling /api/phishing/email ...
+ ✓ Compiled /api/phishing/email in 4.9s
+ POST /api/phishing/email 200 in 10229ms
+[?25h

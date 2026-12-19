@@ -1,5 +1,14 @@
 {
-  "f1": 1.0,
+  "f1": 0.9845201238390093,
   "meets_target": true,
-  "report": "              precision    recall  f1-score   support\n\n       legit       1.00      1.00      1.00        83\n       phish       1.00      1.00      1.00        88\n\n    accuracy                           1.00       171\n   macro avg       1.00      1.00      1.00       171\nweighted avg       1.00      1.00      1.00       171\n"
+  "report": "              precision    recall  f1-score   support\n\n       legit       0.98      0.99      0.98       158\n       phish       0.99      0.98      0.98       163\n\n    accuracy                           0.98       321\n   macro avg       0.98      0.98      0.98       321\nweighted avg       0.98      0.98      0.98       321\n",
+  "neural_network": {
+    "algorithm": "MLPClassifier",
+    "hidden_layers": [
+      64,
+      32
+    ],
+    "f1": 0.978328173374613,
+    "report": "              precision    recall  f1-score   support\n\n       legit       0.97      0.99      0.98       158\n       phish       0.99      0.97      0.98       163\n\n    accuracy                           0.98       321\n   macro avg       0.98      0.98      0.98       321\nweighted avg       0.98      0.98      0.98       321\n"
+  }
 }

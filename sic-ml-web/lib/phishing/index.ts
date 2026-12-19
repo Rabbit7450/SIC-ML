@@ -7,7 +7,7 @@
  */
 
 export type PhishingVerdict = "phish" | "suspicious" | "legit" | "unknown";
-export type PhishingSource = "blocklist" | "model" | "rules" | "none";
+export type PhishingSource = "blocklist" | "model" | "neural_ensemble" | "rules" | "none";
 
 export type PhishingCheck = {
   url: string;
@@ -16,6 +16,8 @@ export type PhishingCheck = {
   source: PhishingSource;
   blocklist_match: string | null;
   model_score: number | null;
+  neural_score?: number | null;
+  neural_ensemble_enabled?: boolean;
   rule_score?: number | null;
   features: Record<string, number>;
   notes: string[];
@@ -44,6 +46,7 @@ export const verdictClass: Record<PhishingVerdict, string> = {
 export const sourceLabel: Record<PhishingSource, string> = {
   blocklist: "Lista de phishing conocida",
   model: "Modelo ML",
+  neural_ensemble: "Ensamble con red neuronal MLP",
   rules: "Reglas heurísticas",
   none: "Sin fuente disponible",
 };

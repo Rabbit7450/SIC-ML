@@ -2,12 +2,15 @@
 
 La usan `api.py` (POST /check-url) y el analizador de correos
 (`email/analyze_email.py`). No reentrena nada: solo carga
-`models/url_clf.joblib` si existe.
+`models/url_clf.joblib` si existe. Puede cargar también una MLP opcional sin
+alterar el comportamiento histórico: el ensamble solo se activa con
+`PHISHING_ENABLE_NEURAL_ENSEMBLE=1`.
 """
 
 from __future__ import annotations
 
 import sys
+import os
 from pathlib import Path
 from typing import Any, Literal
 
@@ -18,30 +21,47 @@ from blocklist import Blocklist  # noqa: E402
 from features.url_features import explain, extract  # noqa: E402
 
 MODEL_PATH = Path(__file__).resolve().parent / "models" / "url_clf.joblib"
+NEURAL_MODEL_PATH = Path(__file__).resolve().parent / "models" / "url_mlp.joblib"
 PHISH_THRESHOLD = 0.7
 SUSPICIOUS_THRESHOLD = 0.4
 
 Verdict = Literal["phish", "suspicious", "legit", "unknown"]
-Source = Literal["blocklist", "model", "rules", "none"]
+Source = Literal["blocklist", "model", "neural_ensemble", "rules", "none"]
 
 blocklist = Blocklist()
 _model = None
 _feature_order: list[str] = []
+_neural_model = None
+_neural_feature_order: list[str] = []
+
+
+def neural_ensemble_enabled() -> bool:
+    return os.getenv("PHISHING_ENABLE_NEURAL_ENSEMBLE", "0").strip().lower() in {"1", "true", "yes", "on"}
 
 
 def load_model() -> bool:
-    global _model, _feature_order
+    global _model, _feature_order, _neural_model, _neural_feature_order
     if not MODEL_PATH.is_file():
         _model, _feature_order = None, []
-        return False
-    artifact = joblib.load(MODEL_PATH)
-    _model = artifact["model"]
-    _feature_order = list(artifact["features"])
-    return True
+    else:
+        artifact = joblib.load(MODEL_PATH)
+        _model = artifact["model"]
+        _feature_order = list(artifact["features"])
+    if NEURAL_MODEL_PATH.is_file():
+        artifact = joblib.load(NEURAL_MODEL_PATH)
+        _neural_model = artifact["model"]
+        _neural_feature_order = list(artifact["features"])
+    else:
+        _neural_model, _neural_feature_order = None, []
+    return _model is not None
 
 
 def model_loaded() -> bool:
     return _model is not None
+
+
+def neural_model_loaded() -> bool:
+    return _neural_model is not None
 
 
 load_model()
@@ -116,6 +136,13 @@ def score_url(url: str) -> dict[str, Any]:
     else:
         notes.append("Modelo no cargado: ejecuta `python phishing/train.py`.")
 
+    neural_score: float | None = None
+    if _neural_model is not None:
+        vec = [[float(feats[k]) for k in _neural_feature_order]]
+        neural_score = float(_neural_model.predict_proba(vec)[0][1])
+        if neural_ensemble_enabled():
+            notes.append("MLP anti-phishing incluida en el ensamble.")
+
     match = blocklist.lookup(url)
     if len(blocklist) == 0:
         notes.append("Lista vacía: ejecuta `python phishing/blocklist.py --refresh`.")
@@ -132,9 +159,14 @@ def score_url(url: str) -> dict[str, Any]:
         notes.append(f"Dominio presente en la lista de phishing: {match}.")
     else:
         candidates = [s for s in (model_score, rules) if s is not None]
+        if neural_ensemble_enabled() and neural_score is not None:
+            candidates.append(neural_score)
         if candidates:
             combined = max(candidates)
-            source = "model" if (model_score or 0) >= rules else "rules"
+            if neural_ensemble_enabled() and neural_score is not None and neural_score >= max(model_score or 0, rules):
+                source = "neural_ensemble"
+            else:
+                source = "model" if (model_score or 0) >= rules else "rules"
             verdict, score = verdict_for(combined), combined
         else:
             verdict, score, source = "unknown", None, "none"
@@ -146,6 +178,8 @@ def score_url(url: str) -> dict[str, Any]:
         "source": source,
         "blocklist_match": match,
         "model_score": model_score,
+        "neural_score": neural_score,
+        "neural_ensemble_enabled": neural_ensemble_enabled(),
         "rule_score": rules,
         "features": {k: float(v) for k, v in feats.items()},
         "notes": notes,

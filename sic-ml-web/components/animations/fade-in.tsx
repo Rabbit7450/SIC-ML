@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export function FadeIn({
@@ -12,17 +11,6 @@ export function FadeIn({
   delay?: number;
   className?: string;
 }) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce) setReady(true);
-  }, []);
-
-  if (!ready) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}

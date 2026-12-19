@@ -83,6 +83,8 @@ export async function POST(request: Request) {
         verdict: check.verdict,
         score: check.score,
         model_score: check.model_score,
+        neural_score: check.neural_score,
+        neural_ensemble_enabled: check.neural_ensemble_enabled,
         blocklist_match: check.blocklist_match,
         features: check.features,
       },

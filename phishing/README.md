@@ -1,13 +1,45 @@
 # Anti-phishing
 
 - Features léxicas en `features/url_features.py`
-- Entrenamiento: `python phishing/train.py` (objetivo F1 ≥ 0.90) → `models/url_clf.joblib`
+- Entrenamiento: `python phishing/train.py` (objetivo F1 ≥ 0.90) → `models/url_clf.joblib` y `models/url_mlp.joblib`
 - Lista de dominios conocidos: `python phishing/blocklist.py --refresh` (guarda en `datasets/phishing/phishing-domains-ACTIVE.txt`) y `--check URL`
 - Puntuación de URLs reutilizable (lista + modelo + reglas): `url_scoring.py` (`score_url(url)`)
 - API: `uvicorn api:app --app-dir phishing --port 8089` (o `python phishing/api.py`)
   - `GET /health` · `POST /check-url {"url": "..."}` · `POST /analyze-email` (ver abajo)
   - Cabecera opcional `x-api-key` si `PHISHING_API_KEY` está definida (aplica a `/check-url` y `/analyze-email`)
   - Veredicto de URL: `phish` si el dominio está en la lista; si no, `max(modelo, reglas)` → `phish` ≥ 0.7, `suspicious` ≥ 0.4, `legit` < 0.4
+
+### MLP anti-phishing opcional
+
+`train.py` entrena también una red neuronal **MLP** con capas ocultas 64 y 32 sobre las mismas
+características léxicas de URL. El comportamiento existente se conserva por defecto: la blocklist,
+el Random Forest y las reglas siguen determinando el veredicto. Para incluir la MLP en el ensamble
+(máximo de las puntuaciones), define antes de iniciar la API:
+
+```bash
+export PHISHING_ENABLE_NEURAL_ENSEMBLE=1
+python -m uvicorn api:app --app-dir phishing --port 8089
+```
+
+`GET /health` informa si el artefacto MLP está cargado y si el ensamble está activo. La respuesta de
+`POST /check-url` añade `neural_score`; la fuente `neural_ensemble` indica que esa puntuación fue la mayor.
+
+### Datos recientes para entrenamiento
+
+Para actualizar el conjunto con URLs verificadas de PhishTank y candidatos legítimos del ranking Tranco:
+
+```bash
+python phishing/refresh_training_data.py
+python phishing/train.py
+```
+
+El proceso no visita las URLs: descarga los listados públicos, crea
+`datasets/phishing/external_training.csv` balanceado (15.000 por clase por defecto) e incluye la fuente y la
+fecha de obtención. PhishTank requiere un User-Agent identificable y puede limitar descargas sin clave; si
+responde HTTP 429 el script usa OpenPhish Community Feed y reduce el conjunto al tamaño disponible. Para usar
+PhishTank con su cuota ampliada, exporta `PHISHTANK_APP_KEY` antes de ejecutar el script. Revisa los términos
+de las fuentes antes de automatizar actualizaciones frecuentes. Tranco aporta dominios populares, no una garantía
+absoluta de legitimidad; por ello el archivo registra su procedencia.
 - Cabeceras de correo: `python phishing/email/check_headers.py --eml correo.eml`
 - URLs de un correo: `python phishing/email/extract_urls.py --eml correo.eml`
 - Análisis completo de un correo: `python phishing/email/analyze_email.py --eml correo.eml [--full]`

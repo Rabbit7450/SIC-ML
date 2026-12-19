@@ -1,0 +1,20 @@
+INFO:     Started server process [65172]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8089 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45162 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56924 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35520 - "POST /check-url HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35532 - "POST /check-url HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36544 - "POST /check-url HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57102 - "POST /check-url HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57102 - "POST /check-url HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54288 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51066 - "POST /check-url HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56338 - "POST /check-url HTTP/1.1" 200 OK
+{"event": "email_analysis", "request_id": "fe928476d0b545bda2c056fb08aa1daf", "status": 200, "duration_ms": 2412.9, "verdict": "suspicious", "score": 0.61, "urls": 3, "size_bytes": 8823, "es_indexed": false, "pg_alert_id": null}
+INFO:     127.0.0.1:55698 - "POST /analyze-email HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [65172]

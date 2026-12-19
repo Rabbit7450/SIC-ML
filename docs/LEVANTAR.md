@@ -106,7 +106,10 @@ Luego en el panel: **/equipo → Nueva cuenta** → al crearla, el usuario recib
 
 ```bash
 .venv/bin/python phishing/gen_dataset.py           # (opcional) regenera el dataset sintético sample_urls_generated.csv
+.venv/bin/python phishing/refresh_training_data.py # (opcional) PhishTank + Tranco recientes; no visita las URLs
 .venv/bin/python phishing/train.py                 # entrena phishing/models/url_clf.joblib con ambos CSV (F1 objetivo ≥ 0.90)
+# Opcional: activar el ensamble con la MLP anti-phishing entrenada en el comando anterior.
+# export PHISHING_ENABLE_NEURAL_ENSEMBLE=1
 .venv/bin/python phishing/blocklist.py --refresh   # descarga la lista de dominios (datasets/phishing/)
 .venv/bin/python -m uvicorn api:app --app-dir phishing --port 8089 &
 

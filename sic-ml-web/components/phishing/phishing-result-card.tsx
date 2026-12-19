@@ -28,6 +28,9 @@ export function PhishingResultCard({ result }: { result: PhishingHistoryItem }) 
         {result.source === "blocklist" && result.model_score !== null
           ? ` · modelo: ${Math.round(result.model_score * 100)}%`
           : ""}
+        {result.neural_ensemble_enabled && result.neural_score !== null && result.neural_score !== undefined
+          ? ` · MLP: ${Math.round(result.neural_score * 100)}%`
+          : ""}
         {result.created_at ? ` · ${new Date(result.created_at).toLocaleString("es-BO")}` : " · sesión actual"}
       </p>
 

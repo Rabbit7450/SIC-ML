@@ -77,9 +77,11 @@ class CheckResponse(BaseModel):
     url: str
     verdict: Literal["phish", "suspicious", "legit", "unknown"]
     score: float | None
-    source: Literal["blocklist", "model", "rules", "none"]
+    source: Literal["blocklist", "model", "neural_ensemble", "rules", "none"]
     blocklist_match: str | None
     model_score: float | None
+    neural_score: float | None = None
+    neural_ensemble_enabled: bool = False
     rule_score: float | None
     features: dict[str, float]
     notes: list[str]
@@ -90,6 +92,8 @@ def health() -> dict:
     return {
         "ok": True,
         "model_loaded": url_scoring.model_loaded(),
+        "neural_model_loaded": url_scoring.neural_model_loaded(),
+        "neural_ensemble_enabled": url_scoring.neural_ensemble_enabled(),
         "blocklist_domains": len(blocklist),
         "eml_max_bytes": EML_MAX_BYTES,
     }

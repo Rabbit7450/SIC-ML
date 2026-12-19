@@ -13,8 +13,10 @@ type Finding = {
   method?: string;
   score?: number;
   verdict?: PhishingVerdict;
-  source?: "blocklist" | "model" | "none";
+  source?: "blocklist" | "model" | "neural_ensemble" | "rules" | "none";
   model_score?: number | null;
+  neural_score?: number | null;
+  neural_ensemble_enabled?: boolean;
   blocklist_match?: string | null;
   features?: Record<string, number>;
 };
@@ -40,6 +42,8 @@ export default async function PhishingPage() {
         features: f?.features ?? {},
         blocklist_match: f?.blocklist_match ?? null,
         model_score: f?.model_score ?? null,
+        neural_score: f?.neural_score ?? null,
+        neural_ensemble_enabled: f?.neural_ensemble_enabled ?? false,
         notes: [] as string[],
       };
       if (scan.scan_type === "phishing-ml") {
